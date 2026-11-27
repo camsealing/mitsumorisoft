@@ -1092,19 +1092,19 @@ input[type=range]{
 .ms-picked{font-size:11px;color:#060;margin-top:3px;min-height:0}
 .top-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:480px){.rate-f{grid-template-columns:1fr 84px}}
-/* 画面の色分け：デジタル＝青、凸版＝えんじ */
-body.mode-totsu{--title1:#7a0019;--title2:#d2542a;--desktop:#6e3b2a;--sel:#7a0019}
+/* 画面の色分け：デジタル＝青、凸版＝緑 */
+body.mode-totsu{--title1:#1f5130;--title2:#4f9160;--desktop:#4d5e46;--sel:#1f5130}
 body.mode-digital #app-header,body.mode-totsu #app-header{border-bottom:4px solid var(--mode-c)}
 body.mode-digital{--mode-c:#1aa3ff}
-body.mode-totsu{--mode-c:#ff9a3c}
+body.mode-totsu{--mode-c:#9fd18f}
 .mode-badge{display:none;font-size:14px;font-weight:900;padding:3px 12px;letter-spacing:.08em;white-space:nowrap;flex-shrink:0;color:#fff;border:2px solid #fff;box-shadow:2px 2px 0 rgba(0,0,0,.35)}
 body.mode-digital .mode-badge{display:inline-block;background:#0050c8}
-body.mode-totsu .mode-badge{display:inline-block;background:#b3001b}
+body.mode-totsu .mode-badge{display:inline-block;background:#2e7040}
 .mode-ribbon{display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;text-align:center;font-size:11px;font-weight:700;color:#fff;padding:2px 0;letter-spacing:.3em;pointer-events:none;opacity:.92}
 body.mode-digital .mode-ribbon{display:block;background:#0050c8}
-body.mode-totsu .mode-ribbon{display:block;background:#b3001b}
+body.mode-totsu .mode-ribbon{display:block;background:#2e7040}
 .top-btn-dg{border-left:8px solid #0050c8!important}
-.top-btn-tt{border-left:8px solid #b3001b!important}
+.top-btn-tt{border-left:8px solid #2e7040!important}
 body.mode-digital,body.mode-totsu{padding-bottom:20px}
 @media(min-width:821px){body.mode-digital .layout,body.mode-totsu .layout{height:calc(100vh - 72px)}}
 @media print{.mode-ribbon{display:none!important}body{padding-bottom:0!important}}
@@ -1137,7 +1137,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
           </button>
           <button class="top-btn-tt" onclick="switchApp('totsu')" style="padding:20px 8px;background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);cursor:pointer;font-family:var(--font);text-align:center;width:100%">
             <div style="font-size:32px;margin-bottom:10px">⚙</div>
-            <div style="font-size:14px;font-weight:700;color:#b3001b;margin-bottom:4px">凸版印刷</div>
+            <div style="font-size:14px;font-weight:700;color:#2e7040;margin-bottom:4px">凸版印刷</div>
             <div style="font-size:11px;color:var(--ink3)">CS / ミニ / FUSION</div>
           </button>
       <div style="grid-column:1/-1;text-align:center;margin-top:16px"><button class="rate-btn rate-open" style="padding:6px 18px;font-size:12px" onclick="openRates()">⚙ 工賃設定（単価の変更）</button><div id="rate-top-note" style="font-size:10px;color:#666;margin-top:4px"></div></div>
