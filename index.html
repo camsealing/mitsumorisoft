@@ -1050,15 +1050,77 @@ input[type=range]{
 .modal-foot{padding:8px 12px;text-align:center;flex-shrink:0;}
 .modal-btn{padding:5px 24px;background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);font-family:var(--font);font-size:12px;cursor:pointer;margin:0 4px;}
 .modal-btn:active{border-top:2px solid var(--sh2);border-left:2px solid var(--sh2);border-right:2px solid var(--hl);border-bottom:2px solid var(--hl);}
+/* ===== ⚙ 工賃設定・材料検索・IJ ===== */
+.rate-btn{background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);font-family:var(--font);font-size:11px;cursor:pointer;padding:2px 8px;color:var(--ink);white-space:nowrap;flex-shrink:0}
+.rate-btn:active{border-top:2px solid var(--sh2);border-left:2px solid var(--sh2);border-right:2px solid var(--hl);border-bottom:2px solid var(--hl)}
+.rate-btn.chg{background:#ffffc0}
+.rate-win{width:820px}
+.rate-body{font-family:var(--font);line-height:1.5;font-size:12px}
+.rate-sec{border:1px solid var(--sh);margin-bottom:12px;background:#fff}
+.rate-sec>h3{font-size:12px;color:#fff;background:linear-gradient(90deg,var(--title1),var(--title2));padding:3px 8px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rate-sec>h3 button{font-size:10px;padding:0 6px;background:var(--face);border:1px solid var(--sh2);cursor:pointer;font-family:var(--font)}
+.rate-sec .rate-note{font-size:11px;color:#444;padding:6px 8px 0}
+.rate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 12px;padding:8px}
+.rate-f{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:6px;font-size:11px;padding:2px 0}
+.rate-f .rl{line-height:1.3}
+.rate-f .rl small{display:block;color:#888;font-size:10px}
+.rate-f input{padding:2px 4px!important;font-size:12px!important;text-align:right}
+.rate-f input.chg,.rate-tbl input.chg{background:#ffffa0!important}
+.rate-tiers{padding:4px 8px 8px;font-size:11px}
+.rate-tiers table{border-collapse:collapse}
+.rate-tiers td{padding:2px 4px}
+.rate-tiers input{width:72px!important;padding:2px 4px!important;font-size:12px!important;text-align:right}
+.rate-tbl-wrap{overflow-x:auto;padding:4px 8px 8px;max-width:100%}
+.rate-tbl{border-collapse:collapse;font-size:10px}
+.rate-tbl th{background:var(--face);padding:2px 3px;font-weight:400;white-space:nowrap;border:1px solid #bbb}
+.rate-tbl td{padding:0;border:1px solid #bbb}
+.rate-tbl input{width:62px!important;padding:1px 3px!important;font-size:11px!important;border:none!important;text-align:right}
+.rate-chk{display:flex;align-items:center;gap:6px;padding:4px 8px 8px;font-size:12px;font-weight:700;color:#900}
+.rate-foot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.rate-foot .modal-btn{padding:5px 12px;margin:0}
+.ms-wrap{position:relative}
+.ms-box{display:none;position:absolute;left:0;right:0;top:100%;z-index:500;max-height:300px;overflow-y:auto;background:#fff;border:2px solid var(--sh2);box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.ms-box.show{display:block}
+.ms-item{padding:5px 8px;border-bottom:1px dotted #ccc;cursor:pointer;font-size:12px;line-height:1.35}
+.ms-item:hover,.ms-item.act{background:var(--sel);color:#fff}
+.ms-item .ms-sub{font-size:10px;color:#777}
+.ms-item:hover .ms-sub,.ms-item.act .ms-sub{color:#ddd}
+.ms-item .ms-p{float:right;font-family:var(--mono);font-weight:700;margin-left:8px}
+.ms-item .ms-p.ng{color:#c00}
+.ms-item.act .ms-p.ng,.ms-item:hover .ms-p.ng{color:#ffb0b0}
+.ms-head{padding:3px 8px;font-size:10px;color:#666;background:#f0f0f0;border-bottom:1px solid #ccc}
+.ms-picked{font-size:11px;color:#060;margin-top:3px;min-height:0}
+.top-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.rate-f{grid-template-columns:1fr 84px}}
+/* 画面の色分け：デジタル＝青、凸版＝えんじ */
+body.mode-totsu{--title1:#7a0019;--title2:#d2542a;--desktop:#6e3b2a;--sel:#7a0019}
+body.mode-digital #app-header,body.mode-totsu #app-header{border-bottom:4px solid var(--mode-c)}
+body.mode-digital{--mode-c:#1aa3ff}
+body.mode-totsu{--mode-c:#ff9a3c}
+.mode-badge{display:none;font-size:14px;font-weight:900;padding:3px 12px;letter-spacing:.08em;white-space:nowrap;flex-shrink:0;color:#fff;border:2px solid #fff;box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+body.mode-digital .mode-badge{display:inline-block;background:#0050c8}
+body.mode-totsu .mode-badge{display:inline-block;background:#b3001b}
+.mode-ribbon{display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;text-align:center;font-size:11px;font-weight:700;color:#fff;padding:2px 0;letter-spacing:.3em;pointer-events:none;opacity:.92}
+body.mode-digital .mode-ribbon{display:block;background:#0050c8}
+body.mode-totsu .mode-ribbon{display:block;background:#b3001b}
+.top-btn-dg{border-left:8px solid #0050c8!important}
+.top-btn-tt{border-left:8px solid #b3001b!important}
+body.mode-digital,body.mode-totsu{padding-bottom:20px}
+@media(min-width:821px){body.mode-digital .layout,body.mode-totsu .layout{height:calc(100vh - 72px)}}
+@media print{.mode-ribbon{display:none!important}body{padding-bottom:0!important}}
+@media(max-width:820px){#app-header{height:auto!important;min-height:40px}#app-header .rate-btn{font-size:10px;padding:2px 6px}}
 </style>
 </head>
 <body>
 <header id="app-header" style="display:none;background:linear-gradient(90deg,var(--title1),var(--title2));padding:4px 8px;height:40px;align-items:center;gap:10px;position:sticky;top:0;z-index:200;border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);margin:4px 4px 0">
   <button onclick="goTop()" style="background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);font-family:var(--font);font-size:11px;cursor:pointer;padding:2px 8px;color:var(--ink);white-space:nowrap;flex-shrink:0">◀ 戻る</button>
+  <span class="mode-badge" id="mode-badge">—</span>
   <div style="font-size:13px;font-weight:700;color:#fff;white-space:nowrap;flex-shrink:0">有限会社カムシーリング</div>
   <h1 id="app-title" style="font-size:12px;font-weight:400;color:#fff;flex:1"></h1>
+  <button class="rate-btn rate-open" onclick="openRates()" title="工賃・加工賃の単価を変更">⚙ 工賃設定</button>
   <div style="font-size:11px;color:var(--ink);background:var(--face);padding:2px 8px;border-top:1px solid var(--hl);border-left:1px solid var(--hl);border-right:1px solid var(--sh2);border-bottom:1px solid var(--sh2);white-space:nowrap;flex-shrink:0">社内用 / <b id="app-mode">—</b></div>
 </header>
+<div class="mode-ribbon" id="mode-ribbon"></div>
 <div id="top-screen">
   <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--desktop);padding:20px">
     <div style="background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);width:100%;max-width:520px">
@@ -1067,17 +1129,18 @@ input[type=range]{
       </div>
       <div style="padding:28px 24px">
         <div style="font-size:12px;color:var(--ink3);margin-bottom:20px;text-align:center">印刷方式を選択してください</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <button onclick="switchApp('digital')" style="padding:24px 12px;background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);cursor:pointer;font-family:var(--font);text-align:center;width:100%">
+        <div class="top-2">
+          <button class="top-btn-dg" onclick="switchApp('digital')" style="padding:20px 8px;background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);cursor:pointer;font-family:var(--font);text-align:center;width:100%">
             <div style="font-size:32px;margin-bottom:10px">🖨</div>
-            <div style="font-size:14px;font-weight:700;color:var(--title1);margin-bottom:4px">デジタル印刷</div>
+            <div style="font-size:14px;font-weight:700;color:#0050c8;margin-bottom:4px">デジタル印刷</div>
             <div style="font-size:11px;color:var(--ink3)">AccurioLabel</div>
           </button>
-          <button onclick="switchApp('totsu')" style="padding:24px 12px;background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);cursor:pointer;font-family:var(--font);text-align:center;width:100%">
+          <button class="top-btn-tt" onclick="switchApp('totsu')" style="padding:20px 8px;background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);cursor:pointer;font-family:var(--font);text-align:center;width:100%">
             <div style="font-size:32px;margin-bottom:10px">⚙</div>
-            <div style="font-size:14px;font-weight:700;color:var(--title1);margin-bottom:4px">凸版印刷</div>
+            <div style="font-size:14px;font-weight:700;color:#b3001b;margin-bottom:4px">凸版印刷</div>
             <div style="font-size:11px;color:var(--ink3)">CS / ミニ / FUSION</div>
           </button>
+      <div style="grid-column:1/-1;text-align:center;margin-top:16px"><button class="rate-btn rate-open" style="padding:6px 18px;font-size:12px" onclick="openRates()">⚙ 工賃設定（単価の変更）</button><div id="rate-top-note" style="font-size:10px;color:#666;margin-top:4px"></div></div>
       <div style="grid-column:1/-1;text-align:center;font-size:10px;color:#666;margin-top:14px">価格表: マルウ2026/7/1｜新タック2026/6/9｜東日本2026/6/24｜丸昌2026/7/1｜東京タック2026/7/1</div>
       <div id="cmp-area" style="grid-column:1/-1"></div>
         </div>
@@ -1121,11 +1184,11 @@ input[type=range]{
       <div class="ci"><div class="ci-l">残り幅(ゴミ)</div><div class="ci-v muted" id="i-rem">—</div></div>
       <div class="ci"><div class="ci-l">ショット数</div><div class="ci-v" id="i-shots">—</div></div>
       <div class="ci"><div class="ci-l">実使用m</div><div class="ci-v" id="i-realm">—</div></div>
-      <div class="ci"><div class="ci-l">計算用m (+30m)</div><div class="ci-v" id="i-calcm">—</div></div>
+      <div class="ci"><div class="ci-l">計算用m (+<span class="rv" data-k="P.loss">30</span>m)</div><div class="ci-v" id="i-calcm">—</div></div>
       <div class="ci"><div class="ci-l">紙発注m</div><div class="ci-v warn" id="i-orderm">—</div></div>
       <div class="ci"><div class="ci-l">ラミ発注m</div><div class="ci-v warn" id="i-lamiorderm">—</div></div>
     </div>
-    <div id="alert-size" class="alert">⚠ 幅が280mmを超えています。機械幅（300mm）を確認してください。</div>
+    <div id="alert-size" class="alert">幅が<span class="rv" data-k="P.printW">280</span>mm（印刷有効幅）を超えています。機械幅を確認してください。</div>
   </div>
 </div>
 
@@ -1133,6 +1196,12 @@ input[type=range]{
 <div class="sec">
   <div class="sh"><span class="sn">02</span><span class="st">素材（マルウ接着 R8.4.1全品番）</span></div>
   <div class="sb">
+    <div class="fg ms-wrap">
+      <label>🔍 材料検索（品名の一部・全メーカーから探す）</label>
+      <input type="text" id="d-mat-search" placeholder="例：PET50 再剥離 ／ ユポ ／ 銀 ツヤ" autocomplete="off" enterkeyhint="search">
+      <div class="ms-box" id="d-mat-results"></div>
+      <div class="ms-picked" id="d-mat-picked"></div>
+    </div>
     <div class="fg">
       <label>メーカー</label>
       <div class="sw"><select id="d-maker" onchange="D_onMakerChange()">
@@ -1324,6 +1393,12 @@ input[type=range]{
       </div>
     </div>
     <div class="fg"><label>素材単価 直接入力（円/m²）※入力で選択値を上書き</label><input type="number" id="mat-custom" placeholder="例：96" min="0" oninput="D_calc()"></div>
+    <div class="fg ms-wrap">
+      <label>🔍 ラミ検索</label>
+      <input type="text" id="d-lami-search" placeholder="例：OPP マット ／ PET16" autocomplete="off" enterkeyhint="search">
+      <div class="ms-box" id="d-lami-results"></div>
+      <div class="ms-picked" id="d-lami-picked"></div>
+    </div>
     <div class="fg">
       <label>ラミネート メーカー</label>
       <div class="sw"><select id="d-lami-maker" onchange="D_onLamiMakerChange()">
@@ -1350,7 +1425,7 @@ input[type=range]{
           <option value="284" data-n="抗菌OPP#20 ラミ用 白GS">抗菌OPP#20 ラミ用 白GS　284円/m²</option>
         </select>
       </div>
-      <p class="note">ラミ代 = <b>(W+10mm)×(H+3mm)×ショット数</b> → 100m単位切上 × 平米単価 × 1.2（仕入れ）</p>
+      <p class="note">ラミ代 = <b>(W+10mm)×(H+3mm)×ショット数</b> → 100m単位切上 × 平米単価 × <span class="rv" data-k="dg.matMult">1.2</span></p>
     </div>
     <div class="fg"><label>ラミ単価 直接入力（円/m²）※入力で選択値を上書き</label><input type="number" id="lami-custom" placeholder="例：130" min="0" oninput="D_calc()"></div>
   </div>
@@ -1365,8 +1440,8 @@ input[type=range]{
         <label>仕上げ</label>
         <div class="tg">
           <button class="tb on" onclick="D_tog(this,'finish','sheet')">シート</button>
-          <button class="tb" onclick="D_tog(this,'finish','roll')">ロール×1.1</button>
-          <button class="tb" onclick="D_tog(this,'finish','allcut')">全抜き×1.5</button>
+          <button class="tb" onclick="D_tog(this,'finish','roll')">ロール×<span class="rv" data-k="dg.rollMult">1.1</span></button>
+          <button class="tb" onclick="D_tog(this,'finish','allcut')">全抜き×<span class="rv" data-k="dg.allcutMult">1.5</span></button>
         </div>
       </div>
       <div class="fg" style="margin-bottom:0;">
@@ -1387,18 +1462,26 @@ input[type=range]{
   <div class="sh"><span class="sn">04</span><span class="st">オプション加工</span></div>
   <div class="sb">
     <div class="fg">
-      <label>箔押し ※ONで抜き加工賃×1.85</label>
+      <label>箔押し ※ONで抜き加工賃×<span class="rv" data-k="dg.foilNukiMult">1.85</span></label>
       <div class="tg">
         <button class="tb on" onclick="D_tog(this,'foil','none')">なし</button>
-        <button class="tb" onclick="D_tog(this,'foil','yes')">あり（@170円/m² + 抜き×1.85）</button>
+        <button class="tb" onclick="D_tog(this,'foil','yes')">あり（@<span class="rv" data-k="dg.foilRate">170</span>円/m² + 抜き×<span class="rv" data-k="dg.foilNukiMult">1.85</span>）</button>
       </div>
+    </div>
+    <div class="fg">
+      <label>IJ印刷（インクジェット）　基本料¥<span class="rv" data-k="ij.base">0</span> ＋ <span class="rv" data-k="ij.perShot">0</span>円/通し</label>
+      <div class="tg">
+        <button class="tb on" onclick="D_tog(this,'ij','none')">なし</button>
+        <button class="tb" onclick="D_tog(this,'ij','yes')">あり</button>
+      </div>
+      <div class="note ij-unset" style="color:#c00">⚠ IJの単価がまだ入っていません → <a style="color:#00c;cursor:pointer;text-decoration:underline" onclick="openRates('ij')">⚙ 工賃設定</a></div>
     </div>
     <div class="fg">
       <label>可変情報（ナンバリング等）</label>
       <div class="tg">
         <button class="tb on" onclick="D_tog(this,'variable','none')">なし</button>
-        <button class="tb" onclick="D_tog(this,'variable','s')">小規模 ¥30,000</button>
-        <button class="tb" onclick="D_tog(this,'variable','l')">大規模 ¥50,000</button>
+        <button class="tb" onclick="D_tog(this,'variable','s')">小規模 ¥<span class="rv" data-k="dg.varS">30,000</span></button>
+        <button class="tb" onclick="D_tog(this,'variable','l')">大規模 ¥<span class="rv" data-k="dg.varL">50,000</span></button>
       </div>
     </div>
   </div>
@@ -1438,6 +1521,7 @@ input[type=range]{
       <div class="br"><span class="bl">複数デザイン</span><span class="bs" id="s-designs">—</span><span class="bv" id="v-designs">—</span></div>
       <div class="br"><span class="bl">箔押し材料</span><span class="bs" id="s-foil">—</span><span class="bv" id="v-foil">—</span></div>
       <div class="br"><span class="bl">可変情報処理</span><span class="bs" id="s-var">—</span><span class="bv" id="v-var">—</span></div>
+      <div class="br"><span class="bl">IJ印刷</span><span class="bs" id="d-s-ij">—</span><span class="bv" id="d-v-ij">—</span></div>
     </div>
 
     <!-- 計算根拠：別窓のみ -->
@@ -1693,8 +1777,8 @@ input[type=range]{
         <label>版替え・色替え（デザイン種類数-1回）</label>
         <div class="tg">
           <button class="tb on" onclick="tog(this,'hankae','なし')">なし</button>
-          <button class="tb" onclick="tog(this,'hankae','版替え')">版替え +¥1,500/回</button>
-          <button class="tb" onclick="tog(this,'hankae','色替え')">色替え +¥2,500/色</button>
+          <button class="tb" onclick="tog(this,'hankae','版替え')">版替え +¥<span class="rv" data-k="tt.hankae">1,500</span>/回</button>
+          <button class="tb" onclick="tog(this,'hankae','色替え')">色替え +¥<span class="rv" data-k="tt.irokae">2,500</span>/色</button>
         </div>
       </div>
     </div>
@@ -1722,6 +1806,12 @@ input[type=range]{
 <div class="sec">
   <div class="sh"><span class="sn">02</span><span class="st">素材（マルウ接着 R8.4.1全品番）</span></div>
   <div class="sb">
+    <div class="fg ms-wrap">
+      <label>🔍 材料検索（品名の一部・全メーカーから探す）</label>
+      <input type="text" id="t-mat-search" placeholder="例：PET50 再剥離 ／ ユポ ／ 銀 ツヤ" autocomplete="off" enterkeyhint="search">
+      <div class="ms-box" id="t-mat-results"></div>
+      <div class="ms-picked" id="t-mat-picked"></div>
+    </div>
     <div class="fg">
       <label>メーカー</label>
       <div class="sw"><select id="paper_maker" onchange="onMakerChange()">
@@ -1736,12 +1826,18 @@ input[type=range]{
       </select></div>
     </div>
     <div class="fg">
-      <label>表面基材（仕入単価 × 1.2）</label>
+      <label>表面基材（仕入単価 × <span class="rv" data-k="tt.matMult">1.2</span>）</label>
       <div class="sw"><select id="paper_select" onchange="syncCustom('paper_select','paper_manual');calc()">
         <option value="0">-- メーカーを先に選択 --</option>
       </select></div>
     </div>
     <div class="fg"><label>素材単価 直接入力（円/m²）※入力で選択値を上書き</label><input type="number" id="paper_manual" placeholder="例: 96" oninput="calc()"></div>
+    <div class="fg ms-wrap">
+      <label>🔍 ラミ検索</label>
+      <input type="text" id="t-lami-search" placeholder="例：OPP マット ／ PET16" autocomplete="off" enterkeyhint="search">
+      <div class="ms-box" id="t-lami-results"></div>
+      <div class="ms-picked" id="t-lami-picked"></div>
+    </div>
     <div class="fg">
       <label>ラミネート メーカー</label>
       <div class="sw"><select id="lami_maker" onchange="onLamiMakerChange()">
@@ -1769,9 +1865,9 @@ input[type=range]{
         <label>仕上げ方法</label>
         <div class="tg">
           <button class="tb on" onclick="tog(this,'shiage','シート')">シート</button>
-          <button class="tb" onclick="tog(this,'shiage','ロール')">ロール ×1.1</button>
-          <button class="tb" onclick="tog(this,'shiage','全抜き')">全抜き ×1.4</button>
-          <button class="tb" onclick="tog(this,'shiage','断裁')">断裁 @3.5</button>
+          <button class="tb" onclick="tog(this,'shiage','ロール')">ロール ×<span class="rv" data-k="tt.rollRate" data-f="plus1">1.1</span></button>
+          <button class="tb" onclick="tog(this,'shiage','全抜き')">全抜き ×<span class="rv" data-k="tt.allcutRate" data-f="plus1">1.4</span></button>
+          <button class="tb" onclick="tog(this,'shiage','断裁')">断裁 @<span class="rv" data-k="tt.cutRate">3.5</span></button>
         </div>
       </div>
       <div class="fg" style="margin-bottom:0">
@@ -1787,13 +1883,22 @@ input[type=range]{
         <input type="checkbox" id="hansuri_chk" onchange="calc()"> 裏スリあり
       </label>
       <input type="number" id="hansuri_hon" value="1" min="1" style="width:60px" oninput="calc()">
-      <span style="font-size:11px;white-space:nowrap">本　× ¥4/m</span>
+      <span style="font-size:11px;white-space:nowrap">本　× ¥<span class="rv" data-k="tt.hansuri">4</span>/m</span>
     </div>
     <div class="fg" style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
       <label style="display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap">
         <input type="checkbox" id="haku_chk" onchange="$(`haku_row`).style.display=this.checked?`block`:`none`;calc()"> 箔押しあり
       </label>
-      <span style="font-size:11px;color:var(--ink3)">材料@170円/m²・加工賃CS2色・箔版代×2（最低¥4,000）</span>
+      <span style="font-size:11px;color:var(--ink3)">材料@<span class="rv" data-k="tt.hakuRate">170</span>円/m²・加工賃CS2色・箔版代×2（最低¥<span class="rv" data-k="tt.hakuHanMin">4,000</span>）</span>
+    </div>
+    <div class="fg" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap">
+          <input type="checkbox" id="ij_chk" onchange="calc()"> IJ印刷（インクジェット）あり
+        </label>
+        <span style="font-size:11px;color:var(--ink3)">基本料¥<span class="rv" data-k="ij.base">0</span> ＋ <span class="rv" data-k="ij.perShot">0</span>円×実通し数</span>
+      </div>
+      <div class="note ij-unset" style="color:#c00">⚠ IJの単価がまだ入っていません → <a style="color:#00c;cursor:pointer;text-decoration:underline" onclick="openRates('ij')">⚙ 工賃設定</a></div>
     </div>
     <div id="haku_row" style="display:none">
       <div class="fg">
@@ -1846,6 +1951,7 @@ input[type=range]{
       <div class="bgt"><span>④ 仕上げ加工</span><span id="g-shiage">—</span></div>
       <div class="br"><span class="bl">仕上げ</span><span class="bs" id="s-shiage">—</span><span class="bv" id="v-shiage">—</span></div>
       <div class="br"><span class="bl">裏スリ</span><span class="bs" id="s-hansuri">—</span><span class="bv" id="v-hansuri">—</span></div>
+      <div class="br" id="br-ij" style="display:none"><span class="bl">IJ印刷</span><span class="bs" id="s-ij">—</span><span class="bv" id="v-ij">—</span></div>
     </div>
     <div class="bg" id="bg-haku" style="display:none">
       <div class="bgt"><span>⑤ 箔押し</span><span id="g-haku">—</span></div>
@@ -2104,6 +2210,363 @@ const LAMI_MASTER=[
 const CS_TBL={1:[11000,12650,14300,15950,17600,19250,20900,22550,24200,25850,27500,29150,30800,32450,34100,35750,37400,39050,40700,38500],2:[12650,14300,15950,17600,19250,20900,22550,24200,25850,27500,29150,30800,32450,34100,35750,37400,39050,40700,42350,40000],3:[14300,15950,17600,19250,20900,22550,24200,25850,27500,29150,30800,32450,34100,35750,37400,39050,40700,42350,44000,41500],4:[16500,18150,19900,21450,23100,24750,26400,28050,29700,31350,33000,34650,36300,37950,39600,41250,42900,44550,46200,43500]};
 const FS_TBL={1:[16500,18975,21450,23925,26400,28875,31350,33825,36300,38775,41250,43725,46200,48675,51150,53625,56100,58575,61050,57750],2:[19500,21450,23925,26400,28875,31350,33825,36300,38775,41250,43725,46200,48675,51150,53625,56100,58575,61050,63525,60000],3:[21450,23925,26400,28875,31350,33825,36300,38775,41250,43725,46200,48675,51150,53625,56100,58575,61050,63525,66000,62250],4:[24750,27225,29700,32175,34650,37125,39600,42075,44550,47025,49500,51975,54450,56925,59400,61875,64350,66825,69300,65250]};
 
+// =====================================================================
+// ⚙ 工賃設定（RATES）
+//   ・初期値は RATE_DEFAULTS。画面の「⚙ 工賃設定」で変更 → この端末に保存
+//   ・計算式はすべて R.xx を参照するので、ここを変えれば全計算に反映される
+// =====================================================================
+const RATE_KEY='kamu_rates_v1';
+const RATE_DEFAULTS={
+  // AccurioLabel 印刷費 = max( 計算用m × 原価単価 × 逓減倍率 , 最低 )
+  al:{pr:50, tiers:[[80,3.0],[200,2.9],[400,2.8],[700,2.7]], tierElse:2.6, pmin:14000,
+      loss:30, orderUnit:100, printW:280, paperW:300},
+  // IJ（インクジェット）オプション：AccurioLabel・凸版どちらにも追加できる
+  //   IJ代 = 基本料 + 通し工賃 × 通し数   ※単価未設定（0）のうちは警告を出す
+  //   通し数：凸版＝実通し数／デジタル＝ dgBasis（print=印刷ショット / die=抜きショット）
+  ij:{base:0, perShot:0, dgBasis:'print'},
+  // デジタル共通（AL・IJ）
+  dg:{matMult:1.2, sr:4, smin:1000, nShot:1, nb:5000, nmin:6000, foilNukiMult:1.85, foilRate:170,
+      allcutMult:1.5, rollMult:1.1, da:1500, varS:30000, varL:50000, dieMin:1500},
+  // 刃型代 係数（凸版・デジタル共通）  刃型代 = 周長による基本額 × a × b × 面数
+  die:{a:1.15, b:1.2},
+  // 凸版
+  tt:{matMult:1.2, cs:CS_TBL, fs:FS_TBL, over30k:1.8, hanMult:1.3, hanMinSpot:2000, hanMinColor:12000,
+      hakuHanMin:4000, hankae:1500, irokae:2500, rollRate:0.1, allcutRate:0.4, cutRate:3.5, hansuri:4, hakuRate:170}
+};
+const rClone=o=>JSON.parse(JSON.stringify(o));
+function rMerge(def,src){
+  // 初期値の形に合うものだけ採用（壊れた設定で計算が止まらないように）
+  if(Array.isArray(def)){
+    if(!Array.isArray(src)||src.length!==def.length) return rClone(def);
+    return def.map((d,i)=>rMerge(d,src[i]));
+  }
+  if(def&&typeof def==='object'){
+    const o={};
+    Object.keys(def).forEach(k=>{o[k]=(src&&typeof src==='object'&&k in src)?rMerge(def[k],src[k]):rClone(def[k]);});
+    return o;
+  }
+  if(typeof def==='number'){const n=Number(src);return (src!==null&&src!==''&&isFinite(n))?n:def;}
+  if(typeof def==='boolean') return typeof src==='boolean'?src:def;
+  if(typeof def==='string') return (typeof src==='string'&&src)?src:def;
+  return src===undefined?def:src;
+}
+function loadRates(){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(RATE_KEY)||'null');}catch(e){}
+  return rMerge(RATE_DEFAULTS,saved||{});
+}
+let R=loadRates();
+function ratesChanged(){return JSON.stringify(R)!==JSON.stringify(rMerge(RATE_DEFAULTS,{}));}
+function changedCount(){
+  let n=0;const walk=(a,b)=>{
+    if(Array.isArray(a)||(a&&typeof a==='object')){Object.keys(a).forEach(k=>walk(a[k],b[k]));}
+    else if(a!==b) n++;
+  };
+  walk(R,RATE_DEFAULTS);return n;
+}
+function getRateVal(path){
+  const parts=path.split('.');
+  let o=parts[0]==='P'?(typeof D_P==='function'?D_P():R.al):R[parts[0]];
+  for(let i=1;i<parts.length;i++) o=o?o[parts[i]]:undefined;
+  return o;
+}
+function refreshRateLabels(){
+  document.querySelectorAll('.rv[data-k]').forEach(el=>{
+    let v=getRateVal(el.dataset.k);
+    if(v===undefined) return;
+    if(el.dataset.f==='plus1') v=Math.round((1+v)*1000)/1000;
+    el.textContent=(typeof v==='number'&&Math.abs(v)>=1000)?v.toLocaleString():String(v);
+  });
+  const n=changedCount();
+  document.querySelectorAll('.rate-open').forEach(b=>b.classList.toggle('chg',n>0));
+  const unset=R.ij.base===0&&R.ij.perShot===0;
+  document.querySelectorAll('.ij-unset').forEach(el=>el.style.display=unset?'':'none');
+  const tn=document.getElementById('rate-top-note');
+  if(tn) tn.textContent=n>0?`この端末は工賃を${n}か所変更中（黄色=初期値と違う）`:'初期値のまま';
+}
+
+// ---- 設定画面の項目定義 ----
+// [キー, 項目名, 単位, 補足]
+const RATE_UI=[
+  {k:'al',t:'AccurioLabel 印刷費',note:'印刷費 ＝ 計算用m × 原価単価 × 逓減倍率（最低額あり）',rows:[
+    ['pr','印刷 原価単価','円/m','原価率の計算にも使用'],
+    ['@tiers','逓減倍率'],
+    ['pmin','最低印刷代','円'],
+    ['loss','ロス（計算用mに加算）','m'],
+    ['orderUnit','紙の発注単位','m'],
+    ['printW','印刷有効幅','mm','スリット列数の計算'],
+    ['paperW','用紙幅','mm','紙代の計算'],
+  ]},
+  {k:'ij',t:'IJ（インクジェット）オプション',note:'AccurioLabel・凸版の「IJ印刷 あり」で加算。IJ代 ＝ 基本料 ＋ 通し工賃 × 通し数（凸版は実通し数）',rows:[
+    ['base','IJ 基本料','円','1件ごと'],
+    ['perShot','IJ 通し工賃','円/通し'],
+    ['@dgBasis','デジタル時の通し数'],
+  ]},
+  {k:'dg',t:'デジタル（AccurioLabel）加工賃',rows:[
+    ['matMult','材料・ラミ 掛率','倍','仕入単価 × この倍率'],
+    ['sr','スリット単価','円/m・列'],
+    ['smin','スリット 最低','円'],
+    ['nShot','抜き 1ショット単価','円/shot'],
+    ['nb','抜き 基本料','円','ショット代に加算'],
+    ['nmin','抜き 最低','円'],
+    ['allcutMult','全抜き 抜き代倍率','倍'],
+    ['rollMult','ロール仕上げ 合計倍率','倍'],
+    ['foilNukiMult','箔押しあり 抜き代倍率','倍'],
+    ['foilRate','箔材料','円/m²'],
+    ['da','複数デザイン 1種追加ごと','円'],
+    ['varS','可変情報 小規模','円'],
+    ['varL','可変情報 大規模','円'],
+    ['dieMin','刃型代 最低（デジタル）','円'],
+  ]},
+  {k:'die',t:'刃型代 係数（凸版・デジタル共通）',note:'刃型代 ＝ 周長による基本額 × 係数A × 係数B × 面数',rows:[
+    ['a','係数A','倍'],
+    ['b','係数B','倍'],
+  ]},
+  {k:'tt',t:'凸版（CS・ミニ・FUSION）工賃',rows:[
+    ['matMult','材料・ラミ 掛率','倍','仕入単価 × この倍率'],
+    ['hankae','版替え 1回','円'],
+    ['irokae','色替え 1色1回','円'],
+    ['rollRate','ロール仕上げ 割増率','（小計×）','0.1 ＝ 1割増'],
+    ['allcutRate','全抜き 割増率','（小計×）','0.4 ＝ 4割増'],
+    ['cutRate','断裁','円/通し'],
+    ['hansuri','裏スリ','円/m・本'],
+    ['hakuRate','箔材料','円/m²'],
+    ['hanMult','版代 掛率','倍'],
+    ['hanMinSpot','版代 最低（特色1色あたり）','円'],
+    ['hanMinColor','版代 最低（カラー）','円'],
+    ['hakuHanMin','箔版代 最低','円'],
+    ['over30k','30,000通し以上の印刷単価','円/通し'],
+    ['@cs','CS・ミニ 印刷工賃表'],
+    ['@fs','FUSION 印刷工賃表'],
+  ]},
+];
+
+let rateDraft=null;
+function openRates(focusKey){
+  rateDraft=rClone(R);
+  renderRateForm();
+  document.getElementById('rate-modal').classList.add('show');
+  if(focusKey){
+    const sec=document.getElementById('rate-sec-'+focusKey);
+    if(sec) setTimeout(()=>sec.scrollIntoView({block:'start'}),50);
+  }
+}
+function closeRates(){document.getElementById('rate-modal').classList.remove('show');rateDraft=null;}
+function rEsc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function rInput(path,val,def,extra){
+  const chg=val!==def?' chg':'';
+  return `<input type="number" step="any" inputmode="decimal" data-path="${path}" value="${val}" data-def="${def}" class="${chg.trim()}" title="初期値: ${def}" ${extra||''}>`;
+}
+function renderRateForm(){
+  const d=rateDraft, D=RATE_DEFAULTS;
+  let h='<div style="font-size:11px;color:#444;margin-bottom:8px;line-height:1.6">数字を変えて「💾 保存して反映」を押すと、すべての見積計算に反映されます。<br>黄色の欄＝初期値と違う値。設定はこの端末（ブラウザ）に保存されます。ほかのスタッフの端末にも同じ設定を入れるときは「📋 設定をコピー」→ 相手の端末で「📥 設定を貼り付け」。</div>';
+  RATE_UI.forEach(sec=>{
+    h+=`<div class="rate-sec" id="rate-sec-${sec.k}"><h3><span>${sec.t}</span><button onclick="resetRateSec('${sec.k}')">この欄を初期値に戻す</button></h3>`;
+    if(sec.note) h+=`<div class="rate-note">${sec.note}</div>`;
+    const plain=sec.rows.filter(r=>r[0][0]!=='@');
+    h+='<div class="rate-grid">';
+    plain.forEach(([key,label,unit,hint])=>{
+      h+=`<label class="rate-f"><span class="rl">${label}${unit?`（${unit}）`:''}${hint?`<small>${hint}</small>`:''}</span>${rInput(sec.k+'.'+key,d[sec.k][key],D[sec.k][key])}</label>`;
+    });
+    h+='</div>';
+    sec.rows.filter(r=>r[0][0]==='@').forEach(([key,label])=>{
+      const k=key.slice(1);
+      if(k==='tiers'){
+        const t=d[sec.k].tiers, td=D[sec.k].tiers;
+        h+=`<div class="rate-tiers"><b>${label}</b>（計算用mが ○m以下なら ×○倍）<table>`;
+        t.forEach((row,i)=>{
+          h+=`<tr><td>〜</td><td>${rInput(sec.k+'.tiers.'+i+'.0',row[0],td[i][0])}</td><td>m 以下 ×</td><td>${rInput(sec.k+'.tiers.'+i+'.1',row[1],td[i][1])}</td><td>倍</td></tr>`;
+        });
+        h+=`<tr><td colspan="3" style="text-align:right">それ以上 ×</td><td>${rInput(sec.k+'.tierElse',d[sec.k].tierElse,D[sec.k].tierElse)}</td><td>倍</td></tr></table></div>`;
+      } else if(k==='dgBasis'){
+        const v=d.ij.dgBasis;
+        h+=`<label class="rate-f" style="padding:0 8px 8px;grid-template-columns:1fr 200px"><span class="rl">${label}<small>AccurioLabelの見積でIJ代を数える基準</small></span><select data-path="ij.dgBasis" class="${v!==D.ij.dgBasis?'chg':''}"><option value="print"${v==='print'?' selected':''}>印刷ショット数</option><option value="die"${v==='die'?' selected':''}>抜きショット数</option></select></label>`;
+      } else if(k==='cs'||k==='fs'){
+        const tb=d.tt[k], tdf=D.tt[k];
+        h+=`<div class="rate-tiers"><b>${label}</b>（実通し数ごとの印刷工賃・円。間の通し数は自動で按分）</div><div class="rate-tbl-wrap"><table class="rate-tbl"><tr><th>色数＼通し</th>`;
+        for(let i=0;i<20;i++) h+=`<th>${((i+1)*1000).toLocaleString()}</th>`;
+        h+='</tr>';
+        [1,2,3,4].forEach(c=>{
+          h+=`<tr><th>${c}色</th>`;
+          for(let i=0;i<20;i++) h+=`<td>${rInput('tt.'+k+'.'+c+'.'+i,tb[c][i],tdf[c][i])}</td>`;
+          h+='</tr>';
+        });
+        h+='</table></div>';
+      }
+    });
+    h+='</div>';
+  });
+  const body=document.getElementById('rate-body');
+  body.innerHTML=h;
+  body.querySelectorAll('input[type=number]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const v=parseFloat(inp.value);
+      inp.classList.toggle('chg',!(v===parseFloat(inp.dataset.def)));
+    });
+  });
+}
+function rSetPath(obj,path,val){
+  const ps=path.split('.');let o=obj;
+  for(let i=0;i<ps.length-1;i++) o=o[ps[i]];
+  o[ps[ps.length-1]]=val;
+}
+function readRateForm(){
+  const d=rClone(rateDraft);const bad=[];
+  document.querySelectorAll('#rate-body [data-path]').forEach(inp=>{
+    if(inp.type==='checkbox'){rSetPath(d,inp.dataset.path,inp.checked);return;}
+    if(inp.tagName==='SELECT'){rSetPath(d,inp.dataset.path,inp.value);return;}
+    const v=parseFloat(inp.value);
+    if(inp.value===''||!isFinite(v)||v<0){bad.push(inp);return;}
+    rSetPath(d,inp.dataset.path,v);
+  });
+  return {d,bad};
+}
+function saveRatesFromForm(){
+  const {d,bad}=readRateForm();
+  if(bad.length){bad[0].focus();alert('空欄またはマイナスの欄があります。数字を入れてください。');return;}
+  // 逓減倍率の境目は小さい順に
+  d.al.tiers.sort((a,b)=>a[0]-b[0]);
+  applyRates(d);
+  closeRates();
+}
+function applyRates(d){
+  R=rMerge(RATE_DEFAULTS,d);
+  try{
+    if(ratesChanged()) localStorage.setItem(RATE_KEY,JSON.stringify(R));
+    else localStorage.removeItem(RATE_KEY);
+  }catch(e){alert('この端末に保存できませんでした（プライベートモード等）。今開いている間だけ反映します。');}
+  refreshRateLabels();
+  try{if(typeof D_syncPressUI==='function')D_syncPressUI();}catch(e){}
+  try{if(typeof D_calc==='function')D_calc();}catch(e){}
+  try{if(typeof calc==='function')calc();}catch(e){}
+}
+function resetRateSec(k){
+  const {d}=readRateForm();
+  d[k]=rClone(RATE_DEFAULTS[k]);
+  rateDraft=d;renderRateForm();
+}
+function resetRatesAll(){
+  if(!confirm('工賃設定をすべて初期値に戻しますか？'))return;
+  rateDraft=rMerge(RATE_DEFAULTS,{});renderRateForm();
+}
+function exportRates(){
+  const {d}=readRateForm();
+  const text='KAMU_RATES:'+JSON.stringify(rMerge(RATE_DEFAULTS,d));
+  const done=()=>alert('工賃設定をコピーしました。\nLINEやメールで相手の端末に送り、相手の画面で「📥 設定を貼り付け」に貼ってください。\n（このあと「💾 保存して反映」を押すとこの端末にも保存されます）');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>{fallbackCopy(text);done();});}
+  else{fallbackCopy(text);done();}
+}
+function importRates(){
+  const t=prompt('コピーした工賃設定（KAMU_RATES: で始まる文字）を貼り付けてください');
+  if(!t)return;
+  try{
+    const j=JSON.parse(t.trim().replace(/^KAMU_RATES:/,''));
+    rateDraft=rMerge(RATE_DEFAULTS,j);renderRateForm();
+    alert('読み込みました。内容を確認して「💾 保存して反映」を押してください。');
+  }catch(e){alert('読み込めませんでした。コピーした文字を全部貼り付けてください。');}
+}
+window.addEventListener('load',()=>setTimeout(()=>{refreshRateLabels();if(typeof D_syncPressUI==='function')D_syncPressUI();},250));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('rate-modal')?.classList.contains('show'))closeRates();});
+
+// =====================================================================
+// 🔍 材料検索（全メーカー横断）
+// =====================================================================
+function msNorm(s){
+  return String(s||'').normalize('NFKC').toLowerCase()
+    .replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)) // ひらがな→カタカナ
+    .replace(/[\s#・<>()\[\]\/\-_.,、。:：〈〉「」]/g,'');
+}
+let MS_PAPER_IDX=null, MS_LAMI_IDX=null;
+function msPaperIdx(){
+  if(!MS_PAPER_IDX) MS_PAPER_IDX=PAPER_MASTER.flatMap(g=>g.items.map(i=>({maker:g.maker,g:g.g,name:i.name,p:i.p,
+    kn:msNorm(i.name),km:msNorm(g.maker+g.g)})));
+  return MS_PAPER_IDX;
+}
+function msLamiIdx(){
+  if(!MS_LAMI_IDX) MS_LAMI_IDX=LAMI_MASTER.flatMap(g=>g.items.map(i=>({maker:g.maker,g:'ラミ',name:i.name,p:i.p,
+    kn:msNorm(i.name),km:msNorm(g.maker)})));
+  return MS_LAMI_IDX;
+}
+function msSearch(idx,q){
+  const terms=String(q).normalize('NFKC').split(/\s+/).map(msNorm).filter(Boolean);
+  if(!terms.length) return [];
+  const hits=[];
+  idx.forEach(it=>{
+    let score=0;
+    for(const t of terms){
+      const a=it.kn.indexOf(t);
+      if(a>=0){score+=a===0?3:2;continue;}
+      if(it.km.indexOf(t)>=0){score+=1;continue;}
+      return;
+    }
+    hits.push({it,score});
+  });
+  hits.sort((x,y)=>y.score-x.score||x.it.name.length-y.it.name.length);
+  return hits.map(h=>h.it);
+}
+function msSelectOption(sel,item){
+  const opts=Array.from(sel.options);
+  const nm=o=>(o.getAttribute('data-n')||o.textContent.split('　')[0]).trim();
+  let o=opts.find(o=>nm(o)===item.name&&parseFloat(o.value)===item.p)||opts.find(o=>nm(o)===item.name);
+  if(o){sel.value=o.value;o.selected=true;return true;}
+  return false;
+}
+function setupMatSearch(cfg){
+  const inp=document.getElementById(cfg.input), box=document.getElementById(cfg.box), picked=document.getElementById(cfg.picked);
+  if(!inp||!box) return;
+  let cur=[], act=-1;
+  const LIMIT=80;
+  function render(){
+    const q=inp.value.trim();
+    if(!q){box.classList.remove('show');box.innerHTML='';cur=[];return;}
+    const all=msSearch(cfg.index(),q);
+    cur=all.slice(0,LIMIT); act=cur.length?0:-1;
+    if(!all.length){box.innerHTML='<div class="ms-head">見つかりません（言葉を短くするか、スペースで区切ってみてください）</div>';box.classList.add('show');return;}
+    box.innerHTML=`<div class="ms-head">${all.length}件${all.length>LIMIT?`（上位${LIMIT}件を表示）`:''}　↑↓で選んでEnter</div>`+
+      cur.map((it,i)=>`<div class="ms-item${i===act?' act':''}" data-i="${i}"><span class="ms-p${it.p>0?'':' ng'}">${it.p>0?it.p.toLocaleString()+'円/m²':'⚠要問合せ'}</span>${rEsc(it.name)}<div class="ms-sub">${rEsc(it.maker)}${it.g&&it.g!=='ラミ'?' ／ '+rEsc(it.g):''}</div></div>`).join('');
+    box.classList.add('show');
+  }
+  function hilite(){
+    box.querySelectorAll('.ms-item').forEach((el,i)=>el.classList.toggle('act',i===act));
+    const a=box.querySelector('.ms-item.act'); if(a) a.scrollIntoView({block:'nearest'});
+  }
+  function pick(it){
+    const ms=document.getElementById(cfg.makerSel), is=document.getElementById(cfg.itemSel);
+    if(!Array.from(ms.options).some(o=>o.value===it.maker)){const o=document.createElement('option');o.textContent=it.maker;ms.appendChild(o);}
+    ms.value=it.maker; cfg.onMaker();
+    const ok=msSelectOption(is,it);
+    const cu=document.getElementById(cfg.custom); if(cu) cu.value='';
+    cfg.after();
+    try{if(typeof autoSave==='function')autoSave();}catch(e){}
+    inp.value=''; box.classList.remove('show'); box.innerHTML='';
+    if(picked) picked.textContent=ok?`✔ ${it.maker}：${it.name}（${it.p>0?it.p+'円/m²':'要問合せ'}）を選択しました`:'⚠ 選択できませんでした。メーカー欄から選んでください';
+    if(picked) setTimeout(()=>{if(picked.textContent.startsWith('✔'))picked.textContent='';},6000);
+  }
+  inp.addEventListener('input',render);
+  inp.addEventListener('focus',()=>{if(inp.value.trim())render();});
+  inp.addEventListener('keydown',e=>{
+    if(!box.classList.contains('show')) return;
+    if(e.key==='ArrowDown'){e.preventDefault();if(cur.length){act=(act+1)%cur.length;hilite();}}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(cur.length){act=(act-1+cur.length)%cur.length;hilite();}}
+    else if(e.key==='Enter'){e.preventDefault();if(act>=0&&cur[act])pick(cur[act]);}
+    else if(e.key==='Escape'){box.classList.remove('show');}
+  });
+  box.addEventListener('mousedown',e=>e.preventDefault()); // フォーカスを外さない
+  box.addEventListener('click',e=>{const el=e.target.closest('.ms-item');if(el)pick(cur[+el.dataset.i]);});
+  inp.addEventListener('blur',()=>setTimeout(()=>box.classList.remove('show'),150));
+}
+function initMatSearch(){
+  setupMatSearch({input:'d-mat-search',box:'d-mat-results',picked:'d-mat-picked',index:msPaperIdx,
+    makerSel:'d-maker',itemSel:'material',custom:'mat-custom',onMaker:()=>D_onMakerChange(),after:()=>D_calc()});
+  setupMatSearch({input:'d-lami-search',box:'d-lami-results',picked:'d-lami-picked',index:msLamiIdx,
+    makerSel:'d-lami-maker',itemSel:'laminate',custom:'lami-custom',onMaker:()=>D_onLamiMakerChange(),after:()=>D_calc()});
+  setupMatSearch({input:'t-mat-search',box:'t-mat-results',picked:'t-mat-picked',index:msPaperIdx,
+    makerSel:'paper_maker',itemSel:'paper_select',custom:'paper_manual',onMaker:()=>onMakerChange(),after:()=>calc()});
+  setupMatSearch({input:'t-lami-search',box:'t-lami-results',picked:'t-lami-picked',index:msLamiIdx,
+    makerSel:'lami_maker',itemSel:'lami_select',custom:'lami_manual',onMaker:()=>onLamiMakerChange(),after:()=>calc()});
+}
+if(document.readyState!=='loading') initMatSearch(); else document.addEventListener('DOMContentLoaded',initMatSearch);
+
 // ========== State ==========
 // 機種別最大送りサイズ(mm)
 const MAX_PITCH_CS     = 120;
@@ -2185,33 +2648,35 @@ function calcHakuHanDai(yokoCm,tateCm){
   // 箔版代 = 通常版代計算×2・最低4000円・下2桁切り捨て
   const area=(tateCm+1)*(yokoCm+1);
   const s = area>=300 ? area*9+2400 : area*17; // 特色1色相当
-  const raw = Math.max(s*1.3*2, 4000);
+  const raw = Math.max(s*R.tt.hanMult*2, R.tt.hakuHanMin);
   return Math.floor(raw/100)*100;
 }
 function calcHanDai(yokoCm,tateCm,colors,inktype){
   const area=(tateCm+1)*(yokoCm+1);let s=0;
   if(inktype==='特色'){
     s=area>=300?colors*(area*9+2400):colors*area*17;
-    const raw=Math.max(s*1.3, 2000*colors); // 特色: 最低2000円×色数
+    const raw=Math.max(s*R.tt.hanMult, R.tt.hanMinSpot*colors); // 特色: 最低2000円×色数
     return Math.floor(raw/100)*100;
   } else {
     s=area>=300?(area*9+2400+500)*4:area*15*4+2000;
-    const raw=Math.max(s*1.3, 12000); // カラー: 最低12000円
+    const raw=Math.max(s*R.tt.hanMult, R.tt.hanMinColor); // カラー: 最低12000円
     return Math.floor(raw/100)*100;
   }
 }
 function calcHagataDai(h,w,men){
   const p=h+w;
-  const s=p<=125?p*16*1.15*1.2*men:p<=250?(p*8+1000)*1.15*1.2*men:(p*10+500)*1.15*1.2*men;
+  const A=R.die.a,B=R.die.b;
+  const s=p<=125?p*16*A*B*men:p<=250?(p*8+1000)*A*B*men:(p*10+500)*A*B*men;
   return Math.floor(s/100)*100; // 下2桁切り捨て
 }
 function calcInsatsu(shot,colors,machine){
-  const tbl=(machine==='CS'||machine==='MINI')?CS_TBL:FS_TBL;
+  const tbl=(machine==='CS'||machine==='MINI')?R.tt.cs:R.tt.fs;
   const row=tbl[colors]||tbl[1];
   if(shot<=0) return 0;
   if(shot<=1000) return row[0];
-  if(shot>=30000) return Math.round(shot*1.8);
-  if(shot>20000){const at20=row[19]/20000;const at=at20-(shot-20000)*(at20-1.8)/10000;return Math.round(shot*at);}
+  const o30=R.tt.over30k;
+  if(shot>=30000) return Math.round(shot*o30);
+  if(shot>20000){const at20=row[19]/20000;const at=at20-(shot-20000)*(at20-o30)/10000;return Math.round(shot*at);}
   const lo=Math.min(Math.floor((shot-1)/1000),18);const hi=Math.min(lo+1,19);
   const frac=(shot-(lo+1)*1000)/1000;return Math.round(row[lo]+(row[hi]-row[lo])*frac);
 }
@@ -2221,6 +2686,8 @@ function getYobiM(mH){
   return S.loss * getPitch(mH) / 1000;
 }
 
+// 箔版代（初回のみ・別途）。箔材料費・箔加工賃は calcOneLot の total に含まれているので足さないこと
+function T_hakuHan(r){return ($('haku_chk')&&$('haku_chk').checked&&S.hakuhan==='新版')?(r.hakuHanDai||0):0;}
 function calcOneLot(shot,mW,mH){
   mW=mW||1; mH=mH||1;
   const w=parseFloat($('W').value)||0;const h=parseFloat($('H').value)||0;
@@ -2244,11 +2711,11 @@ function calcOneLot(shot,mW,mH){
   // 材料費
   const paperP=getPaper();
   const useWidthM=useWidth/1000;
-  const zairyoHi=paperP>0?Math.round(useWidthM*rollLen*paperP *1.2):0;
+  const zairyoHi=paperP>0?Math.round(useWidthM*rollLen*paperP *R.tt.matMult):0;
   // ラミ費
   const lamiP=getLami();
   const lamiWidthM=(useWidth-5)/1000;
-  const lamiHi=lamiP>0?Math.round(lamiWidthM*rollLen*lamiP *1.2):0;
+  const lamiHi=lamiP>0?Math.round(lamiWidthM*rollLen*lamiP *R.tt.matMult):0;
   // 印刷工賃（実通し数のみ）
   const insatsuHi=calcInsatsu(realShot,colors,machine);
   // 版代（版サイズ = 使用幅 × ピッチ）
@@ -2257,25 +2724,25 @@ function calcOneLot(shot,mW,mH){
   // 版替え・色替え
   const des=parseInt($('designs').value)||1;const hankaeKai=Math.max(0,des-1);
   let hankaeHi=0;
-  if(S.hankae==='版替え')hankaeHi=1500*hankaeKai;
-  else if(S.hankae==='色替え'){const ic=parseInt($('irokae_count').value)||1;hankaeHi=2500*ic*hankaeKai;}
+  if(S.hankae==='版替え')hankaeHi=R.tt.hankae*hankaeKai;
+  else if(S.hankae==='色替え'){const ic=parseInt($('irokae_count').value)||1;hankaeHi=R.tt.irokae*ic*hankaeKai;}
   // 刃型（シールサイズ×総面付け）
   let hagataDai=0;if(S.hagata==='新型')hagataDai=calcHagataDai(h,w,totalMen);
   // 小計
   const shokei=zairyoHi+insatsuHi+lamiHi+hankaeHi;
   // 仕上げ
   let shiageHi=0;
-  if(S.shiage==='ロール')shiageHi=Math.round(shokei*0.1);
-  else if(S.shiage==='全抜き')shiageHi=Math.round(shokei*0.4);
-  else if(S.shiage==='断裁')shiageHi=Math.round(realShot*3.5);
+  if(S.shiage==='ロール')shiageHi=Math.round(shokei*R.tt.rollRate);
+  else if(S.shiage==='全抜き')shiageHi=Math.round(shokei*R.tt.allcutRate);
+  else if(S.shiage==='断裁')shiageHi=Math.round(realShot*R.tt.cutRate);
   // 裏スリ
   let hansuriHi=0;
-  if($('hansuri_chk').checked){const hon=parseInt($('hansuri_hon').value)||1;hansuriHi=Math.round(hon*4*rollLen);}
+  if($('hansuri_chk').checked){const hon=parseInt($('hansuri_hon').value)||1;hansuriHi=Math.round(hon*R.tt.hansuri*rollLen);}
   // 箔押し
   let hakuZairyoHi=0,hakuKochiHi=0,hakuHanDai=0;
   if($('haku_chk').checked){
     // 箔材料費: W×H(m²) × 実通し数 × @170
-    hakuZairyoHi=Math.round((w/1000)*(h/1000)*realShot*170);
+    hakuZairyoHi=Math.round((w/1000)*(h/1000)*realShot*R.tt.hakuRate);
     // 箔加工賃: CS2色単価で計算
     hakuKochiHi=calcInsatsu(realShot,2,'CS');
     // 箔版代: 初回のみ
@@ -2285,8 +2752,10 @@ function calcOneLot(shot,mW,mH){
   const extraFixedT=parseFloat($('extra_fixed')?$('extra_fixed').value:0)||0;
   const extraUnitT=parseFloat($('extra_unit')?$('extra_unit').value:0)||0;
   const extraCostT=extraFixedT + extraUnitT*shot;
-  const total=shokei+shiageHi+hansuriHi+hakuZairyoHi+hakuKochiHi+extraCostT;
-  return{zairyoHi,lamiHi,insatsuHi,hanDai,hankaeHi,hagataDai,shiageHi,hansuriHi,
+  // IJ印刷（オプション）= 基本料 + 通し工賃 × 実通し数
+  const ijHi=($('ij_chk')&&$('ij_chk').checked)?Math.round(R.ij.base+R.ij.perShot*realShot):0;
+  const total=shokei+shiageHi+hansuriHi+hakuZairyoHi+hakuKochiHi+extraCostT+ijHi;
+  return{zairyoHi,lamiHi,insatsuHi,hanDai,hankaeHi,hagataDai,shiageHi,hansuriHi,ijHi,
     hakuZairyoHi,hakuKochiHi,hakuHanDai,
     total,unitPrice:total/shot,realShot,lossShot,totalShot,
     realRollRaw,yobiM,totalRollRaw,rollLen,
@@ -2402,8 +2871,8 @@ function calc(){
   const totalWithInit=p=>{
     const hanD=(S.hanopt==='新版'?p.hanDai:0);
     const hagD=(S.hagata==='新型'?p.hagataDai:0);
-    const hakuD=$('haku_chk').checked&&S.hakuhan==='新版'?p.hakuHanDai||0:0;
-    return p.total+(p.hakuZairyoHi||0)+(p.hakuKochiHi||0)+hanD+hagD+hakuD;
+    const hakuD=T_hakuHan(p);
+    return p.total+hanD+hagD+hakuD;
   };
   const bestIdx=patterns.length?patterns.indexOf(patterns.reduce((b,p)=>totalWithInit(p)<totalWithInit(b)?p:b,patterns[0])):0;
   if(S.selMenW===null){S.selMenW=patterns[bestIdx]?.mW||1;S.selMenH=patterns[bestIdx]?.mH||1;}
@@ -2419,9 +2888,9 @@ function calc(){
     set('i-yobiroll',r.yobiM.toFixed(1)+'m（'+yobiLabel+'）');
     set('i-orderroll',r.rollLen+'m');
     // サイドバー材料
-    set('s-paper',`実${r.realRollRaw.toFixed(1)}m+予備${r.yobiM.toFixed(1)}m→発注${r.rollLen}m × ${r.useWidth}mm幅 × ${getPaper()}円 × 1.2`);
+    set('s-paper',`実${r.realRollRaw.toFixed(1)}m+予備${r.yobiM.toFixed(1)}m→発注${r.rollLen}m × ${r.useWidth}mm幅 × ${getPaper()}円 × ${R.tt.matMult}`);
     set('v-paper',getPaper()>0?yen(r.zairyoHi):'—');
-    set('s-lami',getLami()>0?`幅${r.useWidth-5}mm × ${r.rollLen}m × ${getLami()}円 × 1.2`:'—');
+    set('s-lami',getLami()>0?`幅${r.useWidth-5}mm × ${r.rollLen}m × ${getLami()}円 × ${R.tt.matMult}`:'—');
     set('v-lami',getLami()>0?yen(r.lamiHi):'—');
     set('g-mat',yen(r.zairyoHi+r.lamiHi));
     set('s-print',`${r.machine} / 幅${mW}×送${mH}=計${r.totalMen}面 / 実${r.realShot}通し（ロス${r.lossShot}通しは材料のみ）`);
@@ -2432,14 +2901,18 @@ function calc(){
     set('v-hankae',r.hankaeHi>0?yen(r.hankaeHi):'—');
     set('g-han',(r.hanDai>0?yen(r.hanDai)+'（別途）':'') + (r.hankaeHi>0?' +'+yen(r.hankaeHi):''));
     set('s-shiage',S.shiage);set('v-shiage',r.shiageHi>0?yen(r.shiageHi):'—');
-    set('s-hansuri',$('hansuri_chk').checked?`${$('hansuri_hon').value}本×4円×${r.rollLen}m`:'—');
+    set('s-hansuri',$('hansuri_chk').checked?`${$('hansuri_hon').value}本×${R.tt.hansuri}円×${r.rollLen}m`:'—');
     set('v-hansuri',$('hansuri_chk').checked?yen(r.hansuriHi):'—');
-    set('g-shiage',yen(r.shiageHi+r.hansuriHi));
+    const ijOn=$('ij_chk').checked;
+    $('br-ij').style.display=ijOn?'':'none';
+    set('s-ij',ijOn?`¥${R.ij.base.toLocaleString()}＋${r.realShot.toLocaleString()}通し×@${R.ij.perShot}`:'—');
+    set('v-ij',ijOn?yen(r.ijHi):'—');
+    set('g-shiage',yen(r.shiageHi+r.hansuriHi+(r.ijHi||0)));
     // 箔押し
     const hakuOn=$('haku_chk').checked;
     $('bg-haku').style.display=hakuOn?'block':'none';
     if(hakuOn){
-      set('s-haku-zairyo',`${w}mm×${h}mm×${r.realShot}通し×@170`);
+      set('s-haku-zairyo',`${w}mm×${h}mm×${r.realShot}通し×@${R.tt.hakuRate}`);
       set('v-haku-zairyo',yen(r.hakuZairyoHi));
       set('s-haku-kochi',`CS2色/${r.realShot}通し`);
       set('v-haku-kochi',yen(r.hakuKochiHi));
@@ -2467,14 +2940,15 @@ function calc(){
       {l:'▼ ロール長（予備）',f:yobiLabel2,v:`${r.yobiM.toFixed(2)}m`},
       {l:'▼ ロール長（合計）',f:`${r.realRollRaw.toFixed(2)} + ${r.yobiM.toFixed(2)}`,v:`${r.totalRollRaw.toFixed(2)}m`},
       {l:'発注m（100m単位）',f:`ceil(${r.totalRollRaw.toFixed(2)} ÷ 100) × 100`,v:`${r.rollLen}m`},
-      {l:'材料費',f:`${r.useWidth}mm÷1000 × ${r.rollLen}m × ${getPaper()}円 × 1.2`,v:yen(r.zairyoHi)},
-      ...(getLami()>0?[{l:'ラミ費',f:`${r.useWidth-5}mm÷1000 × ${r.rollLen}m × ${getLami()}円 × 1.2`,v:yen(r.lamiHi)}]:[]),
+      {l:'材料費',f:`${r.useWidth}mm÷1000 × ${r.rollLen}m × ${getPaper()}円 × ${R.tt.matMult}`,v:yen(r.zairyoHi)},
+      ...(getLami()>0?[{l:'ラミ費',f:`${r.useWidth-5}mm÷1000 × ${r.rollLen}m × ${getLami()}円 × ${R.tt.matMult}`,v:yen(r.lamiHi)}]:[]),
       {l:'印刷費',f:`${r.machine} / 実${r.realShot}通し（ロス${r.lossShot}通しは材料のみ）`,v:yen(r.insatsuHi)},
       {l:'版代',f:S.hanopt==='新版'?`${r.useWidth/10}cm×${pitch/10}cm / ${parseInt($('ink_count').value)}色 / ${S.inktype}`:'再版',v:r.hanDai>0?yen(r.hanDai):'¥0'},
       ...(r.hankaeHi>0?[{l:'版替え・色替え',f:`${S.hankae}×${hankaeKai}回`,v:yen(r.hankaeHi)}]:[]),
       {l:'刃型代',f:S.hagata==='新型'?`周長${h+w}mm×${r.totalMen}面（総面付）`:'再型',v:S.hagata==='新型'?yen(r.hagataDai):'¥0'},
       {l:'仕上げ',f:S.shiage,v:r.shiageHi>0?yen(r.shiageHi):'なし'},
-      ...($('hansuri_chk').checked?[{l:'裏スリ',f:`${$('hansuri_hon').value}本×4円×${r.rollLen}m`,v:yen(r.hansuriHi)}]:[]),
+      ...($('hansuri_chk').checked?[{l:'裏スリ',f:`${$('hansuri_hon').value}本×${R.tt.hansuri}円×${r.rollLen}m`,v:yen(r.hansuriHi)}]:[]),
+      ...(r.ijHi>0?[{l:'IJ印刷',f:`基本料¥${R.ij.base.toLocaleString()}＋${r.realShot}通し×@${R.ij.perShot}`,v:yen(r.ijHi)}]:[]),
       {l:'合計（刃型除く）',f:'—',v:yen(r.total)},
     ];
     $('det-content').innerHTML=det.map(d=>`<div class="det-row"><span class="det-label">${d.l}</span><span class="det-formula">${d.f}</span><span class="det-val">${d.v}</span></div>`).join('');
@@ -2509,7 +2983,7 @@ function updateLotRow(i){
   set(pfx+'roll',(r.totalRollRaw!=null?r.totalRollRaw.toFixed(1):'?')+'m → '+r.rollLen+'m');
   const hanD=S.hanopt==='新版'?r.hanDai:0;
   const hagD=S.hagata==='新型'?r.hagataDai:0;
-  const hakuD=$('haku_chk').checked?(r.hakuZairyoHi||0)+(r.hakuKochiHi||0)+(S.hakuhan==='新版'?r.hakuHanDai||0:0):0;
+  const hakuD=T_hakuHan(r);
   const grand=r.total+hanD+hagD+hakuD;
   set(pfx+'total','¥'+r.total.toLocaleString());
   set(pfx+'han', hanD>0?'¥'+hanD.toLocaleString():'—');
@@ -2531,7 +3005,7 @@ function updateSidebar(){
       set('v-cost-total',yen(r.total)+' ※版・刃型別途');
       set('v-unit',r.unitPrice.toFixed(2)+'円/枚');
       const initCost=(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0);
-      const hakuCost=$('haku_chk').checked?(r.hakuZairyoHi||0)+(r.hakuKochiHi||0)+(S.hakuhan==='新版'?r.hakuHanDai||0:0):0;
+      const hakuCost=T_hakuHan(r);
       set('v-die-inline',(S.hanopt==='新版'?'版代'+yen(r.hanDai)+' ':'')+(S.hagata==='新型'?'刃型'+yen(r.hagataDai):'（再版・再型）'));
       set('v-grand-total',yen(r.total+initCost+hakuCost));
       try{saveCmp('totsu',w+'×'+h,shot,Math.round(r.total+initCost+hakuCost));}catch(e){}
@@ -2576,17 +3050,19 @@ function buildTotsuDetContent(shot){
     {l:'▼ ロール長（予備）',f:yobiLabel,v:`${r.yobiM.toFixed(2)}m`},
     {l:'▼ ロール長（合計）',f:`${r.realRollRaw.toFixed(2)} + ${r.yobiM.toFixed(2)}`,v:`${r.totalRollRaw.toFixed(2)}m`},
     {l:'発注m（100m単位）',f:`ceil(${r.totalRollRaw.toFixed(2)} ÷ 100) × 100`,v:`${r.rollLen}m`},
-    {l:'材料費',f:`${r.useWidth}mm÷1000 × ${r.rollLen}m × ${getPaper()}円 × 1.2`,v:yen(r.zairyoHi)},
-    ...(getLami()>0?[{l:'ラミ費',f:`${r.useWidth-5}mm÷1000 × ${r.rollLen}m × ${getLami()}円 × 1.2`,v:yen(r.lamiHi)}]:[]),
+    {l:'材料費',f:`${r.useWidth}mm÷1000 × ${r.rollLen}m × ${getPaper()}円 × ${R.tt.matMult}`,v:yen(r.zairyoHi)},
+    ...(getLami()>0?[{l:'ラミ費',f:`${r.useWidth-5}mm÷1000 × ${r.rollLen}m × ${getLami()}円 × ${R.tt.matMult}`,v:yen(r.lamiHi)}]:[]),
     {l:'印刷費',f:`${r.machine} / 実${r.realShot}通し（ロス${r.lossShot}通しは材料のみ）`,v:yen(r.insatsuHi)},
     {l:'版代',f:S.hanopt==='新版'?`${(r.useWidth/10).toFixed(1)}cm×${(pitch/10).toFixed(1)}cm / ${parseInt($('ink_count').value)}色 / ${S.inktype}`:'再版',v:r.hanDai>0?yen(r.hanDai):'¥0'},
     ...(r.hankaeHi>0?[{l:'版替え・色替え',f:`${S.hankae}×${hankaeKai}回`,v:yen(r.hankaeHi)}]:[]),
     {l:'刃型代',f:S.hagata==='新型'?`周長${h+w}mm×${r.totalMen}面`:'再型',v:S.hagata==='新型'?yen(r.hagataDai):'¥0'},
     {l:'仕上げ',f:S.shiage,v:r.shiageHi>0?yen(r.shiageHi):'なし'},
-    ...($('hansuri_chk').checked?[{l:'裏スリ',f:`${$('hansuri_hon').value}本×4円×${r.rollLen}m`,v:yen(r.hansuriHi)}]:[]),
+    ...($('hansuri_chk').checked?[{l:'裏スリ',f:`${$('hansuri_hon').value}本×${R.tt.hansuri}円×${r.rollLen}m`,v:yen(r.hansuriHi)}]:[]),
+    ...(r.ijHi>0?[{l:'IJ印刷',f:`基本料¥${R.ij.base.toLocaleString()}＋${r.realShot}通し×@${R.ij.perShot}`,v:yen(r.ijHi)}]:[]),
     {l:'合計（刃型除く）',f:'—',v:yen(r.total)},
-    {l:'版代＋刃型代（別途）',f:'初回のみ',v:yen((S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0))},
-    {l:'合計（版刃込み）',f:'—',v:yen(r.total+(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0))},
+    ...(T_hakuHan(r)>0?[{l:'箔版代（別途）',f:'初回のみ',v:yen(T_hakuHan(r))}]:[]),
+    {l:'版代＋刃型代（別途）',f:'初回のみ',v:yen((S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0)+T_hakuHan(r))},
+    {l:'合計（版刃込み）',f:'—',v:yen(r.total+(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0)+T_hakuHan(r))},
   ];
   return det.map(d=>`<div class="det-row"><span class="det-label">${d.l}</span><span class="det-formula">${d.f}</span><span class="det-val">${d.v}</span></div>`).join('');
 }
@@ -2653,7 +3129,7 @@ function openQuoteWindow(){
     const {mW:bMW,mH:bMH}=findBestMen(shot);
     const r=calcOneLot(shot,bMW,bMH);
     if(!r)return;
-    const hanD=S.hanopt==='新版'?r.hanDai:0;
+    const hanD=(S.hanopt==='新版'?r.hanDai:0)+T_hakuHan(r);
     const hagD=S.hagata==='新型'?r.hagataDai:0;
     const grand=r.total+hanD+hagD;
     const menLabel=bMH>1?`幅${bMW}×送${bMH}`:(`幅${bMW}面`);
@@ -2716,6 +3192,7 @@ function resetAll(){
   if($('haku_chk'))$('haku_chk').checked=false;
   if($('haku_row'))$('haku_row').style.display='none';
   if($('bg-haku'))$('bg-haku').style.display='none';
+  if($('ij_chk'))$('ij_chk').checked=false;
   Object.assign(S,{inktype:'特色',loss:1000,hanopt:'新版',hankae:'なし',shiage:'シート',hagata:'新型',selMenW:null,selMenH:null});
   document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
   document.querySelectorAll('.tg').forEach(g=>g.querySelectorAll('.tb')[0].classList.add('on'));
@@ -2840,7 +3317,7 @@ function updateSpCard(i){
   if(!r){if(resultDiv)resultDiv.style.display='none';return;}
   const hanD=S.hanopt==='新版'?r.hanDai:0;
   const hagD=S.hagata==='新型'?r.hagataDai:0;
-  const hakuD=$('haku_chk').checked?(r.hakuZairyoHi||0)+(r.hakuKochiHi||0)+(S.hakuhan==='新版'?r.hakuHanDai||0:0):0;
+  const hakuD=T_hakuHan(r);
   const grand=r.total+hanD+hagD+hakuD;
   const menLabel=bMH>1?`幅${bMW}×送${bMH}(計${r.totalMen}面)`:(bMW>1?`幅${bMW}面`:'1面');
   if(resultDiv)resultDiv.style.display='grid';
@@ -2857,17 +3334,20 @@ function updateAllSpCards(){for(let i=0;i<6;i++)updateSpCard(i);}
 
 // ===== デジタル印刷JS =====
 // ── 定数 ──
-const D_PRINT_W=280; // 印刷有効幅
-const D_SGAP=15,D_LOSS=30,D_OM=100,D_MM=1.2; // 材料：仕入れ×1.2
+// ※工賃・加工賃の単価は「⚙ 工賃設定」（RATE_DEFAULTS / R）に移動しました
 const D_MAT_SHIIRE=1.2; // 仕入れ価格（原価率計算用）
-const D_PR=50,PMULT=3,D_PMIN=14000;
-const D_SR=4,D_SMIN=1000;
-const D_NB=5000,D_NMIN=6000;
-const D_FR=170,D_DA=1500;
-const D_VC={none:0,s:30000,l:50000};
+// 印刷機の設定（AccurioLabel）
+function D_P(){ return R.al; }
+function D_printMult(calcM,P){
+  for(const [lim,m] of P.tiers){ if(calcM<=lim) return m; }
+  return P.tierElse;
+}
 
 // ── State ──
-const D_S={finish:'sheet',dietype:'new',foil:'none',variable:'none',selMen:null,selMenFixed:false};
+const D_S={finish:'sheet',dietype:'new',foil:'none',variable:'none',ij:'none',selMen:null,selMenFixed:false};
+
+// ラベル（単価表示）の更新だけ行う
+function D_syncPressUI(){ if(typeof refreshRateLabels==='function') refreshRateLabels(); }
 
 const D$=id=>document.getElementById(id);
 const D_set=(id,v)=>{const e=D$(id);if(e)e.textContent=v;};
@@ -2897,8 +3377,8 @@ function D_calcDie(W,H,men){
   if(D_S.dietype==='exist') return 0;
   const p=W+H;
   const base=p<=125?p*16:p<=250?p*8+1000:p*10+500;
-  const raw = base*1.15*1.2*men;
-  const withMin = Math.max(raw, 1500); // 最低1,500円
+  const raw = base*R.die.a*R.die.b*men;
+  const withMin = Math.max(raw, R.dg.dieMin); // 最低1,500円
   return Math.ceil(withMin/100)*100; // 100円単位で繰り上げ
 }
 
@@ -2906,13 +3386,86 @@ function D_calcDie(W,H,men){
 function D_dieSlits(W,men){
   // 抜き幅 = W×面数 + 3mm×(面数-1) + 15mm(耳)
   const dieW = W*men + 3*(men-1) + 15;
-  return Math.floor(D_PRINT_W / dieW);
+  return Math.floor(D_P().printW / dieW);
 }
 
 function D_calcNuki(shots){
-  const foilMult   = D_S.foil==='yes' ? 1.85 : 1.0;
-  const allcutMult = D_S.finish==='allcut' ? 1.5 : 1.0;
-  return Math.max(shots+D_NB, D_NMIN) * foilMult * allcutMult;
+  const foilMult   = D_S.foil==='yes' ? R.dg.foilNukiMult : 1.0;
+  const allcutMult = D_S.finish==='allcut' ? R.dg.allcutMult : 1.0;
+  return Math.max(shots*R.dg.nShot+R.dg.nb, R.dg.nmin) * foilMult * allcutMult;
+}
+
+// 素材・ラミ単価（直接入力優先）
+function D_getMatLami(){
+  const mc=D$('mat-custom').value;
+  const matSelV=parseFloat(D$('material').value);
+  const matP=mc!==''?parseFloat(mc):(matSelV>0?matSelV:0);
+  const lc=D$('lami-custom').value;
+  const lamiSelV=parseFloat(D$('laminate').value);
+  const lamiP=lc!==''?parseFloat(lc):(lamiSelV>0?lamiSelV:0);
+  return {matP,lamiP,matMissing:matSelV===0&&mc==='',lamiMissing:lamiSelV===-1&&lc===''};
+}
+
+// ── デジタル見積の本体計算（画面表示・ロット比較・台帳出力すべてこれを使う）──
+function D_compute(qty,men,W,H,des,matP,lamiP,margin){
+  const P=D_P(), G=R.dg;
+  const slits=D_dieSlits(W,men);
+  const shots=Math.ceil(qty/men);          // 抜きショット
+  const nukiCost=D_calcNuki(shots);
+  const dieCost=D_calcDie(W,H,men);
+  // 印刷列数 = 抜きスリット数 × 抜き面付け数
+  const printCols=slits*men;
+  const dieW=W*men+3*(men-1)+15;
+  const printRem=P.printW-slits*dieW;
+  const printShots=Math.ceil(qty/printCols);
+  const realM=((H+3)/1000)*printShots;
+  const calcM=realM+P.loss;
+  const orderM=Math.ceil(calcM/P.orderUnit)*P.orderUnit;
+  // ① 紙代
+  const paperM2=(P.paperW/1000)*orderM;
+  const paperCost=paperM2*matP*G.matMult;
+  // ① ラミ代（面付け幅+10mm、5mm単位繰り上げ）
+  let lamiCost=0,lamiOrderM=0,lamiM2=0,lamiWmm=0;
+  if(lamiP>0){
+    const rawLamiW=W*men+3*(men-1)+10;
+    lamiWmm=Math.ceil(rawLamiW/5)*5;
+    const lamiRealM=((H+3)/1000)*shots;
+    lamiOrderM=Math.ceil((lamiRealM+P.loss)/P.orderUnit)*P.orderUnit;
+    lamiM2=(lamiWmm/1000)*lamiOrderM;
+    lamiCost=lamiM2*lamiP*G.matMult;
+  }
+  // ② 印刷費（ロット逓減）
+  const printMultiplier=D_printMult(calcM,P);
+  const printRaw=calcM*P.pr*printMultiplier;
+  const printCost=Math.max(printRaw,P.pmin);
+  // ③ スリット
+  const slitCost=Math.max(calcM*slits*G.sr,G.smin);
+  // ⑤ オプション
+  const desCost=(des-1)*G.da;
+  const foilWmm=lamiP>0?lamiWmm:Math.ceil((W*men+3*(men-1)+10)/5)*5;
+  const foilCost=D_S.foil==='yes'?(foilWmm/1000)*calcM*G.foilRate:0;
+  const varCost=D_S.variable==='s'?G.varS:D_S.variable==='l'?G.varL:0;
+  // IJ印刷（オプション）= 基本料 + 通し工賃 × 通し数
+  const ijShots=R.ij.dgBasis==='die'?shots:printShots;
+  const ijCost=D_S.ij==='yes'?R.ij.base+R.ij.perShot*ijShots:0;
+  // 特別加工費
+  const extraFixed=parseFloat(D$('d-extra-fixed')?D$('d-extra-fixed').value:0)||0;
+  const extraUnit=parseFloat(D$('d-extra-unit')?D$('d-extra-unit').value:0)||0;
+  const extraCost=extraFixed+extraUnit*qty;
+  // 合計（刃型除く）、ロール時は全体×1.1
+  const baseTotal=paperCost+lamiCost+printCost+slitCost+nukiCost+desCost+foilCost+varCost+ijCost+extraCost;
+  const total=D_S.finish==='roll'?baseTotal*G.rollMult:baseTotal;
+  const sell=D_c100(total/(1-margin/100));
+  // 原価率 = (材料仕入れ×1.2 + 印刷原価) ÷ 売価
+  const shiirePaper=paperM2*matP*D_MAT_SHIIRE;
+  const shiireLami=lamiP>0?lamiM2*lamiP*D_MAT_SHIIRE:0;
+  const printGenkaCost=calcM*P.pr;
+  const genka=shiirePaper+shiireLami+printGenkaCost;
+  const genkaRate=sell>0?(genka/sell*100):0;
+  return {P,men,slits,shots,nukiCost,dieCost,printCols,dieW,printRem,printShots,realM,calcM,orderM,
+    paperM2,paperCost,lamiCost,lamiOrderM,lamiM2,lamiWmm,printMultiplier,printRaw,printCost,
+    slitCost,desCost,foilWmm,foilCost,varCost,ijShots,ijCost,extraCost,baseTotal,total,sell,
+    shiirePaper,shiireLami,printGenkaCost,genka,genkaRate};
 }
 
 // ── 面付けカード生成 ──
@@ -3217,8 +3770,9 @@ function D_openQuoteWindow(){
   <div style="background:#fff;margin:8px;border:1px solid #ccc;padding:10px;">
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px;">
       <tr><td style="padding:5px;background:#f4f4f4;color:#666;width:140px">ラベルサイズ</td><td style="padding:5px">${W}×${H}mm</td></tr>
-      <tr><td style="padding:5px;background:#f4f4f4;color:#666">仕上げ</td><td style="padding:5px">${D_S.finish==='roll'?'ロール×1.1':'シート'}　刃型:${D_S.dietype==='new'?'新規（初回）':'既存'}</td></tr>
+      <tr><td style="padding:5px;background:#f4f4f4;color:#666">仕上げ</td><td style="padding:5px">${D_S.finish==='roll'?'ロール×'+R.dg.rollMult:D_S.finish==='allcut'?'全抜き':'シート'}　刃型:${D_S.dietype==='new'?'新規（初回）':'既存'}</td></tr>
       <tr><td style="padding:5px;background:#f4f4f4;color:#666">箔押し</td><td style="padding:5px">${D_S.foil==='yes'?'あり':'なし'}</td></tr>
+      <tr><td style="padding:5px;background:#f4f4f4;color:#666">IJ印刷</td><td style="padding:5px">${D_S.ij==='yes'?'あり':'なし'}</td></tr>
     </table>
     ${lotRows?`<table style="width:100%;border-collapse:collapse;font-size:12px;">
       <thead><tr style="background:#c0c0c0">
@@ -3288,19 +3842,8 @@ function D_calc(){
     return;
   }
 
-  // 素材単価（自由入力優先、リスト外=0は直接入力必須）
-  const mc=D$('mat-custom').value;
-  const matSelV=parseFloat(D$('material').value);
-  const matP=mc!==''?parseFloat(mc):(matSelV>0?matSelV:0);
-
-  // ラミ単価（自由入力優先、リスト外=-1は直接入力必須、なし=0）
-  const lc=D$('lami-custom').value;
-  const lamiSelV=parseFloat(D$('laminate').value);
-  const lamiP=lc!==''?parseFloat(lc):(lamiSelV>0?lamiSelV:0);
-
-  // リスト外で未入力の警告
-  const matMissing = matSelV===0 && mc==='';
-  const lamiMissing = lamiSelV===-1 && lc==='';
+  // 素材・ラミ単価（自由入力優先、リスト外=0は直接入力必須）
+  const {matP,lamiP,matMissing,lamiMissing}=D_getMatLami();
 
   // ── 抜き面付けパターン生成（1〜8面、紙幅280mm制限）
   const patterns=[];
@@ -3332,74 +3875,16 @@ function D_calc(){
 
   D_buildMenCards(W,H,qty,patterns,bestIdx);
 
-  // ── 選択面付けに連動して印刷・m数を再計算 ──
-  // 印刷列数 = 抜きスリット数 × 抜き面付け数
-  const printCols  = chosen.slits * chosen.men;
-  // 印刷列幅（参考表示用）
-  const dieW       = W*chosen.men + 3*(chosen.men-1) + 15;
-  const printRem   = D_PRINT_W - chosen.slits * dieW;
-
-  // 印刷ショット数 = ceil(枚数 ÷ 印刷列数)  ← 面付け連動
-  const printShots = Math.ceil(qty / printCols);
-  // m数は印刷ショット数で計算
-  const realM  = ((H+3)/1000) * printShots;
-  const calcM  = realM + D_LOSS;
-  const orderM = Math.ceil(calcM/D_OM)*D_OM;
-
-  // ① 紙代（幅300mm固定）
-  const paperM2  = 0.3 * orderM;
-  const paperCost= paperM2 * matP * D_MM;
-
-  // ① ラミ代（面付け幅+10mm、5mm単位繰り上げ）
-  let lamiCost=0, lamiOrderM=0, lamiM2=0, lamiWmm=0;
-  if(lamiP>0){
-    const rawLamiW = W*chosen.men + 3*(chosen.men-1) + 10; // 面付け幅+耳10mm
-    lamiWmm        = Math.ceil(rawLamiW/5)*5;              // 5mm単位繰り上げ
-    const lamiRealM= ((H+3)/1000)*chosen.shots;
-    lamiOrderM     = Math.ceil((lamiRealM+D_LOSS)/D_OM)*D_OM;
-    lamiM2         = (lamiWmm/1000) * lamiOrderM;
-    lamiCost       = lamiM2 * lamiP * D_MM;
-  }
-
-  // ② 印刷費（ロット逓減：3.0〜2.6倍）
-  const printMultiplier =
-    calcM <=  80 ? 3.0 :
-    calcM <= 200 ? 2.9 :
-    calcM <= 400 ? 2.8 :
-    calcM <= 700 ? 2.7 : 2.6;
-  const printCost = Math.max(calcM * D_PR * printMultiplier, D_PMIN);
-
-  // ③ スリット代（chosen.slitsベース）
-  const slitCost  = Math.max(calcM*chosen.slits*D_SR, D_SMIN);
-
-  // ④ 抜き代
-  const nukiCost  = chosen.nuki;
-  const dieCost   = chosen.die; // 別掲
-
-  // ⑤ オプション
-  const desCost  = (des-1)*D_DA;
-  const foilWmm  = lamiP>0 ? lamiWmm : Math.ceil((W*chosen.men + 3*(chosen.men-1) + 10)/5)*5;
-  const foilCost = D_S.foil==='yes'?(foilWmm/1000)*calcM*D_FR:0;
-  const varCost  = D_VC[D_S.variable]||0;
-
-  // 合計（刃型除く）、ロール時は全体×1.1
-  const extraFixed=parseFloat(D$('d-extra-fixed')?D$('d-extra-fixed').value:0)||0;
-  const extraUnit=parseFloat(D$('d-extra-unit')?D$('d-extra-unit').value:0)||0;
-  const extraCost=extraFixed + extraUnit*qty;
-  const baseTotal = paperCost+lamiCost+printCost+slitCost+nukiCost+desCost+foilCost+varCost+extraCost;
-  const total     = D_S.finish==='roll' ? baseTotal*1.1 : baseTotal;
-  const finishNote= D_S.finish==='roll'?' [ロール×1.1]':D_S.finish==='allcut'?' [全抜き]':'';
-
+  // ── 選択面付けに連動して印刷・m数を再計算（D_computeで一括）──
   const margin = parseInt(D$('margin').value)||0;
-  const sell   = D_c100(total/(1-margin/100));
+  const c=D_compute(qty,chosen.men,W,H,des,matP,lamiP,margin);
+  const {P,printCols,dieW,printRem,printShots,realM,calcM,orderM,paperM2,paperCost,lamiCost,lamiOrderM,lamiM2,lamiWmm,
+    printMultiplier,printRaw,printCost,slitCost,nukiCost,dieCost,desCost,foilWmm,foilCost,varCost,ijShots,ijCost,extraCost,
+    baseTotal,total,sell,shiirePaper,shiireLami,printGenkaCost,genkaRate}=c;
+  const G=R.dg;
+  const finishNote= D_S.finish==='roll'?` [ロール×${G.rollMult}]`:D_S.finish==='allcut'?' [全抜き]':'';
   const profit = sell-total;
-
-  // 原価率 = (材料仕入れ×1.2 + コニカ印刷原価) ÷ 売価
-  const shiirePaper    = paperM2 * matP * D_MAT_SHIIRE;
-  const shiireLami     = lamiP>0 ? lamiM2 * lamiP * D_MAT_SHIIRE : 0;
-  const printGenkaCost = calcM * D_PR;
-  const genka          = shiirePaper + shiireLami + printGenkaCost;
-  const genkaRate      = sell>0 ? (genka/sell*100) : 0;
+  const printFormulaFull=`${calcM.toFixed(1)}m×@${P.pr}×${printMultiplier}倍`;
 
   // ── 表示 ──
   D_set('i-colw',   dieW+'mm（抜き幅）');
@@ -3411,39 +3896,43 @@ function D_calc(){
   D_set('i-orderm', orderM+'m');
   D_set('i-lamiorderm', lamiP>0?`${lamiWmm}mm×${lamiOrderM}m`:'—');
 
-  D_set('d-s-paper', matMissing?'⚠ リスト外：単価を直接入力してください':`0.3m×${orderM}m=${paperM2.toFixed(1)}m²×${matP}円×1.2`);
+  D_set('d-s-paper', matMissing?'⚠ リスト外：単価を直接入力してください':`${P.paperW/1000}m×${orderM}m=${paperM2.toFixed(1)}m²×${matP}円×${G.matMult}`);
   D_set('d-v-paper', matMissing?'—':D_yen(paperCost));
   D_set('d-s-lami',  lamiMissing?'⚠ リスト外：単価を直接入力してください':lamiP>0
-    ? `幅${lamiWmm}mm×${lamiOrderM}m=${lamiM2.toFixed(2)}m²×${lamiP}円×1.2`
+    ? `幅${lamiWmm}mm×${lamiOrderM}m=${lamiM2.toFixed(2)}m²×${lamiP}円×${G.matMult}`
     : '—');
   D_set('d-v-lami',  lamiMissing?'—':lamiP>0?D_yen(lamiCost):'¥0');
   D_set('d-g-mat',   D_yen(paperCost+lamiCost));
 
-  D_set('d-s-print', `${calcM.toFixed(1)}m×@${D_PR}×${printMultiplier}倍 最低¥${D_PMIN.toLocaleString()}`);
+  D_set('d-s-print', `${printFormulaFull} 最低¥${P.pmin.toLocaleString()}`);
   D_set('d-v-print', D_yen(printCost));
   D_set('d-g-print', D_yen(printCost));
 
-  D_set('s-slit',  `${calcM.toFixed(1)}m×${chosen.slits}スリット×@${D_SR} 最低¥${D_SMIN.toLocaleString()}`);
+  D_set('s-slit',  `${calcM.toFixed(1)}m×${chosen.slits}スリット×@${G.sr} 最低¥${G.smin.toLocaleString()}`);
   D_set('v-slit',  D_yen(slitCost));
   D_set('g-slit',  D_yen(slitCost));
 
   const dieLabel = D_S.dietype==='exist'?'再版（刃型あり）':`周長${W+H}mm×${chosen.men}面`;
-  const fn = D_S.foil==='yes'?' [箔×1.85]':'';
-  const an = D_S.finish==='allcut'?' [全抜き×1.5]':'';
-  const rn = D_S.finish==='roll'?' [ロール×1.1（合計）]':'';
-  D_set('s-nuki',  `${chosen.shots}shot+${D_NB}${fn}${an}`);
+  const fn = D_S.foil==='yes'?` [箔×${G.foilNukiMult}]`:'';
+  const an = D_S.finish==='allcut'?` [全抜き×${G.allcutMult}]`:'';
+  const rn = D_S.finish==='roll'?` [ロール×${G.rollMult}（合計）]`:'';
+  const nukiShotTxt = G.nShot===1?`${chosen.shots}shot`:`${chosen.shots}shot×@${G.nShot}`;
+  D_set('s-nuki',  `${nukiShotTxt}+${G.nb}${fn}${an}`);
   D_set('v-nuki',  D_yen(nukiCost));
   D_set('g-nuki',  D_yen(nukiCost));
 
 
 
-  D_set('s-designs', des>1?`(${des}-1)×¥1,500`:'1種');
+  D_set('s-designs', des>1?`(${des}-1)×¥${G.da.toLocaleString()}`:'1種');
   D_set('v-designs', des>1?D_yen(desCost):'¥0');
-  D_set('s-foil',  D_S.foil==='yes'?`${foilWmm}mm×${calcM.toFixed(1)}m×@${D_FR}`:'—');
+  D_set('s-foil',  D_S.foil==='yes'?`${foilWmm}mm×${calcM.toFixed(1)}m×@${G.foilRate}`:'—');
   D_set('v-foil',  D_S.foil==='yes'?D_yen(foilCost):'¥0');
   D_set('s-var',   {none:'—',s:'小規模',l:'大規模'}[D_S.variable]);
   D_set('v-var',   D_yen(varCost));
-  D_set('g-opt',   D_yen(desCost+foilCost+varCost));
+  const ijTxt=D_S.ij==='yes'?`¥${R.ij.base.toLocaleString()}＋${ijShots.toLocaleString()}${R.ij.dgBasis==='die'?'抜き':'印刷'}shot×@${R.ij.perShot}`:'—';
+  D_set('d-s-ij',  ijTxt);
+  D_set('d-v-ij',  D_yen(ijCost));
+  D_set('g-opt',   D_yen(desCost+foilCost+varCost+ijCost));
 
   D_set('d-v-cost-total',  D_yen(sell)+(finishNote?` ${finishNote}`:''));
 
@@ -3463,30 +3952,33 @@ function D_calc(){
     {l:'印刷ショット',         f:`ceil(${qty}÷${printCols}列)`,                   v:`${printShots}shot`},
     {l:'抜きショット',         f:`ceil(${qty}÷${chosen.men}面付け)`,              v:`${chosen.shots}shot`},
     {l:'実使用m（印刷）',      f:`(${H}+3)mm÷1000×${printShots}shot`,                v:`${realM.toFixed(2)}m → 計算用${calcM.toFixed(2)}m`},
-    {l:'紙発注m',              f:`ceil(${calcM.toFixed(1)}÷100)×100`,             v:`${orderM}m`},
-    {l:'紙代',                 f:`0.3m×${orderM}m=${paperM2.toFixed(1)}m²×${matP}円×1.2`, v:D_yen(paperCost)},
+    {l:'紙発注m',              f:`ceil(${calcM.toFixed(1)}÷${P.orderUnit})×${P.orderUnit}`,             v:`${orderM}m`},
+    {l:'紙代',                 f:`${P.paperW/1000}m×${orderM}m=${paperM2.toFixed(1)}m²×${matP}円×${G.matMult}`, v:D_yen(paperCost)},
     ...(lamiP>0?[{
       l:'ラミ幅（5mm繰上）',
       f:`W×${chosen.men}面+3×${chosen.men-1}+10=ceil(${W*chosen.men+3*(chosen.men-1)+10}÷5)×5`,
       v:`${lamiWmm}mm`
     },{
       l:'ラミ発注m',
-      f:`(${H}+3)mm÷1000×${chosen.shots}shot+30m→100m繰上`,
+      f:`(${H}+3)mm÷1000×${chosen.shots}shot+${P.loss}m→${P.orderUnit}m繰上`,
       v:`${lamiOrderM}m`
     },{
       l:'ラミ代',
-      f:`${lamiWmm}mm÷1000×${lamiOrderM}m=${lamiM2.toFixed(2)}m²×${lamiP}円×1.2`,
+      f:`${lamiWmm}mm÷1000×${lamiOrderM}m=${lamiM2.toFixed(2)}m²×${lamiP}円×${G.matMult}`,
       v:D_yen(lamiCost)
     }]:[]),
-    {l:'印刷費',               f:`${calcM.toFixed(1)}m×@${D_PR}×${printMultiplier}倍（逓減）`, v:`${D_yen(Math.round(calcM*D_PR*printMultiplier))} → 最低${D_yen(D_PMIN)} → ${D_yen(printCost)}`},
-    {l:'スリット代',           f:`${calcM.toFixed(1)}m×${chosen.slits}列×@${D_SR}`, v:`${D_yen(Math.round(calcM*chosen.slits*D_SR))} → 最低${D_yen(D_SMIN)} → ${D_yen(slitCost)}`},
-    {l:'抜き代',               f:`${chosen.shots}shot+${D_NB}${D_S.foil==='yes'?' [箔×1.85]':''}`, v:D_yen(nukiCost)},
+    {l:'印刷費',               f:`${printFormulaFull}（逓減）`, v:`${D_yen(Math.round(printRaw))} → 最低${D_yen(P.pmin)} → ${D_yen(printCost)}`},
+    {l:'スリット代',           f:`${calcM.toFixed(1)}m×${chosen.slits}列×@${G.sr}`, v:`${D_yen(Math.round(calcM*chosen.slits*G.sr))} → 最低${D_yen(G.smin)} → ${D_yen(slitCost)}`},
+    {l:'抜き代',               f:`${nukiShotTxt}+${G.nb}${fn}${an}`, v:D_yen(nukiCost)},
     {l:'刃型代（別途）',       f:D_S.dietype==='exist'?'再版（刃型あり）':`周長${W+H}mm×${chosen.men}面`, v:D_S.dietype==='exist'?'¥0':D_yen(dieCost)},
-    ...(des>1?[{l:'複数デザイン', f:`(${des}-1)×¥1,500`, v:D_yen(desCost)}]:[]),
-    ...(D_S.foil==='yes'?[{l:'箔押し材料', f:`${foilWmm}mm÷1000×${calcM.toFixed(1)}m×@${D_FR}`, v:D_yen(foilCost)}]:[]),
+    ...(des>1?[{l:'複数デザイン', f:`(${des}-1)×¥${G.da.toLocaleString()}`, v:D_yen(desCost)}]:[]),
+    ...(D_S.foil==='yes'?[{l:'箔押し材料', f:`${foilWmm}mm÷1000×${calcM.toFixed(1)}m×@${G.foilRate}`, v:D_yen(foilCost)}]:[]),
+    ...(varCost>0?[{l:'可変情報処理', f:D_S.variable==='s'?'小規模':'大規模', v:D_yen(varCost)}]:[]),
+    ...(D_S.ij==='yes'?[{l:'IJ印刷', f:`基本料${ijTxt}`, v:D_yen(ijCost)}]:[]),
+    ...(extraCost>0?[{l:'特別加工費', f:`固定¥${(parseFloat(D$('d-extra-fixed').value)||0).toLocaleString()} ＋ ${parseFloat(D$('d-extra-unit').value)||0}円×${qty}枚`, v:D_yen(extraCost)}]:[]),
     {l:'小計',                 f:'—',                                              v:D_yen(baseTotal)},
-    ...(D_S.finish==='roll'?[{l:'ロール割増', f:'小計×1.1', v:D_yen(total)}]:[]),
-    ...(D_S.finish==='allcut'?[{l:'全抜き（抜き×1.5込み）', f:'—', v:D_yen(total)}]:[]),
+    ...(D_S.finish==='roll'?[{l:'ロール割増', f:`小計×${G.rollMult}`, v:D_yen(total)}]:[]),
+    ...(D_S.finish==='allcut'?[{l:`全抜き（抜き×${G.allcutMult}込み）`, f:'—', v:D_yen(total)}]:[]),
     {l:'原価合計（刃型除く）', f:'—',                                              v:D_yen(total)},
     ...(margin>0?[
       {l:`粗利${margin}%`,     f:`÷(1-${margin/100})`,                            v:'¥'+sell.toLocaleString()},
@@ -3495,7 +3987,7 @@ function D_calc(){
   ];
   D$('d-det-content').innerHTML=det.map(r=>`<div class="det-row"><span class="det-label">${r.l}</span><span class="det-formula">${r.f}</span><span class="det-val">${r.v}</span></div>`).join('');
 
-  D$('alert-size').classList.toggle('show',W>280);
+  D$('alert-size').classList.toggle('show',W>P.printW);
   D_renderLots();
 }
 
@@ -3513,7 +4005,7 @@ function D_resetAll(){
   D$('material').selectedIndex=0;D$('laminate').selectedIndex=0;
   D$('mat-custom').value='';D$('lami-custom').value='';if(D$('d-extra-fixed'))D$('d-extra-fixed').value='';if(D$('d-extra-unit'))D$('d-extra-unit').value='';
   D$('margin').value=0;D$('margin-disp').textContent='0%';D$('mbf').style.width='0%';
-  Object.assign(D_S,{finish:'sheet',dietype:'new',foil:'none',variable:'none',selMen:null,selMenFixed:false});
+  Object.assign(D_S,{finish:'sheet',dietype:'new',foil:'none',variable:'none',ij:'none',selMen:null,selMenFixed:false});
   document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on','on-green'));
   document.querySelectorAll('.tg').forEach(g=>g.querySelectorAll('.tb')[0].classList.add('on'));
   D$('d-men-list').innerHTML='';
@@ -3523,6 +4015,7 @@ function D_resetAll(){
   ['i-colw','i-cols','i-rem','i-shots','i-realm','i-calcm','i-orderm','i-lamiorderm'].forEach(id=>D_set(id,'—'));
   D_lots = [0,0,0,0,0,0];
   for(let i=0;i<6;i++){const el=D$('d-lot'+i);if(el)el.value='';const sel=D$('d-sp-lot'+i);if(sel)sel.value='';}
+  D_syncPressUI();
   D_renderLots();
 }
 
@@ -3537,14 +4030,8 @@ function D_calcLotResult(qty){
   const des=parseInt(D$('d-designs').value)||1;
   if(!W||!H||!qty) return null;
 
-  const mc=D$('mat-custom').value;
-  const matSelV=parseFloat(D$('material').value)||0;
-  const matP=mc!==''?parseFloat(mc):(matSelV>0?matSelV:0);
-  if(matP<=0) return null;
-
-  const lc=D$('lami-custom').value;
-  const lamiSelV=parseFloat(D$('laminate').value)||0;
-  const lamiP=lc!==''?parseFloat(lc):(lamiSelV>0?lamiSelV:0);
+  const {matP,lamiP}=D_getMatLami();
+  if(!(matP>0)) return null;
   const margin=parseInt(D$('margin').value)||0;
 
   // ★ 手動選択中ならD_S.selMen固定、それ以外は最安を探索
@@ -3567,44 +4054,10 @@ function D_calcLotResult(qty){
     men=bestMen;
   }
   if(D_S.finish==='allcut') men=1;
+  if(D_dieSlits(W,men)===0) return null;
 
-  const slits=D_dieSlits(W,men);
-  if(slits===0) return null;
-
-  const printCols=slits*men;
-  const printShots=Math.ceil(qty/printCols);
-  const dieShots=Math.ceil(qty/men);
-  const realM=((H+3)/1000)*printShots;
-  const calcM=realM+D_LOSS;
-  const orderM=Math.ceil(calcM/D_OM)*D_OM;
-
-  const paperM2=0.3*orderM;
-  const paperCost=paperM2*matP*D_MM;
-
-  let lamiCost=0,lamiWmm=0;
-  if(lamiP>0){
-    const rawLamiW=W*men+3*(men-1)+10;
-    lamiWmm=Math.ceil(rawLamiW/5)*5;
-    const lamiRealM=((H+3)/1000)*dieShots;
-    const lamiOrderM=Math.ceil((lamiRealM+D_LOSS)/D_OM)*D_OM;
-    lamiCost=(lamiWmm/1000)*lamiOrderM*lamiP*D_MM;
-  }
-
-  const printMult=calcM<=80?3.0:calcM<=200?2.9:calcM<=400?2.8:calcM<=700?2.7:2.6;
-  const printCost=Math.max(calcM*D_PR*printMult,D_PMIN);
-  const slitCost=Math.max(calcM*slits*D_SR,D_SMIN);
-  const foilMult=D_S.foil==='yes'?1.85:1.0;
-  const allcutMult=D_S.finish==='allcut'?1.5:1.0;
-  const nukiCost=Math.max(dieShots+D_NB,D_NMIN)*foilMult*allcutMult;
-  const foilWmm=lamiP>0?lamiWmm:Math.ceil((W*men+3*(men-1)+10)/5)*5;
-  const foilCost=D_S.foil==='yes'?(foilWmm/1000)*calcM*D_FR:0;
-  const dieCost=D_S.dietype==='new'?D_calcDie(W,H,men):0;
-  const desCost=(des-1)*D_DA;
-  const varCost=D_VC[D_S.variable]||0;
-  const baseTotal=paperCost+lamiCost+printCost+slitCost+nukiCost+desCost+foilCost+varCost;
-  const total=D_S.finish==='roll'?baseTotal*1.1:baseTotal;
-  const sell=Math.ceil(total/(1-margin/100)/100)*100;
-  return {sell, unit:(sell/qty), men, dieCost};
+  const c=D_compute(qty,men,W,H,des,matP,lamiP,margin);
+  return {sell:c.sell, unit:(c.sell/qty), men, dieCost:c.dieCost};
 }
 function D_onLotInput(i, val){
   D_lots[i] = parseInt(val)||0;
@@ -3843,7 +4296,7 @@ function onMakerChange(){
     og.label='─ '+g.g+' ─';
     g.items.forEach(i=>{
       const o=document.createElement('option');
-      o.value=i.p;o.textContent=i.name+(i.p>0?'　'+i.p+'円/m²':'　⚠要問合せ');
+      o.value=i.p;o.setAttribute('data-n',i.name);o.textContent=i.name+(i.p>0?'　'+i.p+'円/m²':'　⚠要問合せ');
       og.appendChild(o);
     });
     ps.appendChild(og);
@@ -3951,7 +4404,7 @@ function T_buildSheetRow(){
     const r=calcOneLot(shot,mW,mH);
     if(r){
       subtotal=r.total;
-      const initCost=(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0);
+      const initCost=(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0)+T_hakuHan(r);
       die=initCost; total=r.total+initCost; unit=(r.total/shot).toFixed(2);
     }
   }
@@ -3974,7 +4427,7 @@ function onLamiMakerChange(){
   const grp=LAMI_MASTER.filter(g=>g.maker===maker);
   grp.forEach(g=>g.items.forEach(i=>{
     const o=document.createElement('option');
-    o.value=i.p; o.textContent=i.name+(i.p>0?'　'+i.p+'円/m²':'　⚠要問合せ');
+    o.value=i.p; o.setAttribute('data-n',i.name); o.textContent=i.name+(i.p>0?'　'+i.p+'円/m²':'　⚠要問合せ');
     ls.appendChild(o);
   }));
   calc();
@@ -4070,7 +4523,8 @@ function D_restoreFromHistory(id){
   if(D$('d-staff'))D$('d-staff').value=r.staff||'';
   if(D$('d-extra-fixed'))D$('d-extra-fixed').value=r.exF||'';
   if(D$('d-extra-unit'))D$('d-extra-unit').value=r.exU||'';
-  if(r.S)Object.assign(D_S,r.S);
+  if(r.S)Object.assign(D_S,{ij:'none'},r.S);
+  D_syncPressUI();
   if(D$('d-maker')){D$('d-maker').value=r.maker||'';D_onMakerChange();}
   D$('material').value=r.matVal||'0'; D$('mat-custom').value=r.matCustom||'';
   if(D$('d-lami-maker')){D$('d-lami-maker').value=r.lamiMaker||'';D_onLamiMakerChange();}
@@ -4129,8 +4583,8 @@ function copyForExcel(kind){
       let lamiAbbr='';
       if(lamiName){const mm=lamiName.match(/OPP|PET|PP|マット|ホロ|塩ビ|フジクリア/);lamiAbbr=mm?mm[0]:'ラミ';}
       cols[6]=matName+(lamiAbbr?'+'+lamiAbbr:'')+(D_S.foil==='yes'?' 箔':'');
-      // 加工(cols[7]=I列): 空欄
-      cols[7]='';
+      // 加工(cols[7]=I列): IJありなら「IJ」
+      cols[7]=D_S.ij==='yes'?'IJ':'';
       // 仕様(cols[8]=J列): シート/ロール
       cols[8]=(D_S.finish==='roll'?'ロール':D_S.finish==='allcut'?'全抜き':'シート');
       D_lots.forEach((qty,k)=>{
@@ -4159,8 +4613,8 @@ function copyForExcel(kind){
       let labbr='';
       if(lname&&lname!=='なし'){const mm=lname.match(/OPP|PET|PP|マット|ホロ|塩ビ|フジクリア/);labbr=mm?mm[0]:'ラミ';}
       cols[6]=pName+(labbr?'+'+labbr:'');
-      // 加工(I): 空欄
-      cols[7]='';
+      // 加工(I): IJありなら「IJ」
+      cols[7]=$('ij_chk')&&$('ij_chk').checked?'IJ':'';
       // 仕様: シート/ロール(凸版のS.shiage)
       cols[8]=S.shiage||'';
       lots.forEach((shot,k)=>{
@@ -4169,12 +4623,13 @@ function copyForExcel(kind){
         const {mW,mH}=(selW>0&&selH>0)?{mW:selW,mH:selH}:findBestMen(shot);
         const r=calcOneLot(shot,mW,mH);
         if(!r)return;
-        const initCost=(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0);
+        const hakuH=T_hakuHan(r);
+        const initCost=(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0)+hakuH;
         cols[15+k]=shot;
         cols[21+k]='枚';
         cols[27+k]=Math.round(r.total/shot);
         cols[33+k]=Math.round(r.total);
-        cols[45+k]=(S.hanopt==='新版'?Math.round(r.hanDai):'');
+        cols[45+k]=((S.hanopt==='新版'?r.hanDai:0)+hakuH)>0?Math.round((S.hanopt==='新版'?r.hanDai:0)+hakuH):'';
         cols[51+k]=(S.hagata==='新型'?Math.round(r.hagataDai):'');
         cols[57+k]=Math.round(r.total+initCost);
       });
@@ -4212,7 +4667,7 @@ function buildRowArray(kind){
     const lamiName=D$('lami-custom').value!==''?'ラミ':(lamiOpt.getAttribute?(lamiOpt.getAttribute('data-n')||''):'');
     let lamiAbbr='';if(lamiName){const mm=lamiName.match(/OPP|PET|PP|マット|ホロ|塩ビ|フジクリア/);lamiAbbr=mm?mm[0]:'ラミ';}
     cols[6]=matName+(lamiAbbr?'+'+lamiAbbr:'')+(D_S.foil==='yes'?' 箔':'');
-    cols[7]='';
+    cols[7]=D_S.ij==='yes'?'IJ':'';
     cols[8]=(D_S.finish==='roll'?'ロール':D_S.finish==='allcut'?'全抜き':'シート');
     D_lots.forEach((qty,k)=>{if(qty<=0)return;const r=D_calcLotResult(qty);if(!r)return;
       cols[15+k]=qty;cols[21+k]='枚';cols[27+k]=Math.round(r.sell/qty);cols[33+k]=r.sell;
@@ -4230,14 +4685,15 @@ function buildRowArray(kind){
     const lname=$('lami_manual').value!==''?'ラミ':((lsel.options[lsel.selectedIndex]||{}).textContent||'').split('　')[0];
     let labbr='';if(lname&&lname!=='なし'){const mm=lname.match(/OPP|PET|PP|マット|ホロ|塩ビ|フジクリア/);labbr=mm?mm[0]:'ラミ';}
     cols[6]=pName+(labbr?'+'+labbr:'');
-    cols[7]='';
+    cols[7]=$('ij_chk')&&$('ij_chk').checked?'IJ':'';
     cols[8]=S.shiage||'';
     lots.forEach((shot,k)=>{if(shot<=0)return;
       const selW=S.selMenW||0,selH=S.selMenH||0;const {mW,mH}=(selW>0&&selH>0)?{mW:selW,mH:selH}:findBestMen(shot);
       const r=calcOneLot(shot,mW,mH);if(!r)return;
-      const initCost=(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0);
+      const hakuH=T_hakuHan(r);
+      const initCost=(S.hanopt==='新版'?r.hanDai:0)+(S.hagata==='新型'?r.hagataDai:0)+hakuH;
       cols[15+k]=shot;cols[21+k]='枚';cols[27+k]=Math.round(r.total/shot);cols[33+k]=Math.round(r.total);
-      cols[45+k]=(S.hanopt==='新版'?Math.round(r.hanDai):'');
+      cols[45+k]=((S.hanopt==='新版'?r.hanDai:0)+hakuH)>0?Math.round((S.hanopt==='新版'?r.hanDai:0)+hakuH):'';
       cols[51+k]=(S.hagata==='新型'?Math.round(r.hagataDai):'');
       cols[57+k]=Math.round(r.total+initCost);});
   }
@@ -4255,7 +4711,25 @@ function saveToSheet(kind){
     .then(()=>alert('「'+staff+'」のタブに保存しました')).catch(e=>alert('保存に失敗: '+e.message));
 }
 
+function setModeLook(mode){
+  document.body.classList.remove('mode-digital','mode-totsu');
+  const badge=document.getElementById('mode-badge'), rib=document.getElementById('mode-ribbon');
+  if(mode==='digital'){
+    document.body.classList.add('mode-digital');
+    if(badge) badge.textContent='🖨 デジタル';
+    if(rib) rib.textContent='デジタル印刷（AccurioLabel）の見積';
+    document.title='【デジタル】印刷見積システム｜有限会社カムシーリング';
+  } else if(mode==='totsu'){
+    document.body.classList.add('mode-totsu');
+    if(badge) badge.textContent='⚙ 凸版';
+    if(rib) rib.textContent='凸版印刷（CS・ミニ・FUSION）の見積';
+    document.title='【凸版】印刷見積システム｜有限会社カムシーリング';
+  } else {
+    document.title='印刷見積システム｜有限会社カムシーリング';
+  }
+}
 function switchApp(mode){
+  setModeLook(mode==='digital'?'digital':'totsu');
   // 全モーダルを強制的に閉じる
   ['det-modal','d-det-modal'].forEach(id=>{const m=document.getElementById(id);if(m)m.classList.remove('show');});
   document.getElementById('top-screen').style.display='none';
@@ -4274,6 +4748,7 @@ function switchApp(mode){
   }
 }
 function goTop(){
+  setModeLook('top');
   // 全モーダルを強制的に閉じる
   ['det-modal','d-det-modal'].forEach(id=>{const m=document.getElementById(id);if(m)m.classList.remove('show');});
   document.getElementById('top-screen').style.display='block';
@@ -4388,6 +4863,20 @@ function goTop(){
     <div class="sub-modal-btns">
       <button class="sub-btn-go" onclick="D_generateSubmissionQuote()">見積書を作成</button>
       <button class="sub-btn-cancel" onclick="D_closeSubmissionPrompt()">キャンセル</button>
+    </div>
+  </div>
+</div>
+<!-- ===== ⚙ 工賃設定モーダル ===== -->
+<div class="modal-overlay" id="rate-modal" onclick="if(event.target===this)closeRates()">
+  <div class="modal-win rate-win">
+    <div class="modal-title"><span>⚙ 工賃設定（この端末に保存）</span><button onclick="closeRates()">✕</button></div>
+    <div class="modal-body rate-body" id="rate-body"></div>
+    <div class="modal-foot rate-foot">
+      <button class="modal-btn" style="font-weight:700" onclick="saveRatesFromForm()">💾 保存して反映</button>
+      <button class="modal-btn" onclick="closeRates()">キャンセル</button>
+      <button class="modal-btn" onclick="exportRates()">📋 設定をコピー（他の端末へ）</button>
+      <button class="modal-btn" onclick="importRates()">📥 設定を貼り付け</button>
+      <button class="modal-btn" onclick="resetRatesAll()">↺ 全部初期値に戻す</button>
     </div>
   </div>
 </div>
