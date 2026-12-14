@@ -1192,7 +1192,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
             <div style="font-size:11px;color:var(--ink3)">CS / ミニ / FUSION</div>
           </button>
       <div style="grid-column:1/-1;text-align:center;margin-top:16px"><button class="rate-btn rate-open" style="padding:6px 18px;font-size:12px" onclick="openRates()">⚙ 工賃設定（単価の変更）</button><div id="rate-top-note" style="font-size:10px;color:#666;margin-top:4px"></div></div>
-      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-14</b>（この日付になっていなければ再読み込みしてください）</div>
+      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-14b</b>（この日付になっていなければ再読み込みしてください）</div>
       <div style="grid-column:1/-1;text-align:center;font-size:10px;color:#666;margin-top:14px">価格表: マルウ2026/7/1｜新タック2026/6/9｜東日本2026/6/24｜丸昌2026/7/1｜東京タック2026/7/1</div>
       <div id="cmp-area" style="grid-column:1/-1"></div>
         </div>
@@ -1493,7 +1493,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
         <div class="tg">
           <button class="tb on" onclick="D_tog(this,'finish','sheet')">シート</button>
           <button class="tb" onclick="D_tog(this,'finish','roll')">ロール×<span class="rv" data-k="dg.rollMult">1.1</span></button>
-          <button class="tb" onclick="D_tog(this,'finish','allcut')">全抜き×<span class="rv" data-k="dg.allcutMult">1.5</span></button>
+          <button class="tb" onclick="D_tog(this,'finish','allcut')">全抜き<br><span style="font-size:9px">抜き×<span class="rv" data-k="dg.allcutMult">1.5</span>・合計×<span class="rv" data-k="dg.allcutTotalMult">1.1</span></span></button>
         </div>
       </div>
       <div class="fg" style="margin-bottom:0;">
@@ -2305,7 +2305,7 @@ const RATE_DEFAULTS={
   ij:{base:0, perShot:0, dgBasis:'print'},
   // デジタル共通（AL・IJ）
   dg:{matMult:1.2, sr:4, smin:1000, hansuri:4, nShot:1, nb:5000, nmin:6000, foilNukiMult:1.85, foilRate:170,
-      allcutMult:1.5, rollMult:1.1, da:1500, varS:30000, varL:50000},
+      allcutMult:1.5, allcutTotalMult:1.1, rollMult:1.1, da:1500, varS:30000, varL:50000},
   // 刃型代 係数（凸版・デジタル共通）  刃型代 = 周長による基本額 × a × b × 面数
   die:{a:1.15, b:1.2, min:1500},
   // 凸版
@@ -2391,6 +2391,7 @@ const RATE_UI=[
     ['nb','抜き 基本料','円','ショット代に加算'],
     ['nmin','抜き 最低','円'],
     ['allcutMult','全抜き 抜き代倍率','倍'],
+    ['allcutTotalMult','全抜き 合計倍率','倍','抜き代を上げたあと合計全体に掛ける（ロールと同じ1.1なら必ずロールより高くなる）'],
     ['rollMult','ロール仕上げ 合計倍率','倍'],
     ['foilNukiMult','箔押しあり 抜き代倍率','倍'],
     ['foilRate','箔材料','円/m²'],
@@ -2557,7 +2558,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 function dxYen(v){ const m=String(v).match(/¥[\d,]+/g); return m?parseInt(m[m.length-1].replace(/[¥,]/g,'')):null; }
 function dxKind(r){
   const l=r.l.replace(/^▼\s*/,''), v=String(r.v);
-  if(/^(小計|原価合計|合計（|粗利|1枚単価|ロール割増|全抜き（)/.test(l)) return 'tot';
+  if(/^(小計|原価合計|合計（|粗利|1枚単価|ロール割増|全抜き割増)/.test(l)) return 'tot';
   if(/別途|^版代$|^刃型代$|^箔版代/.test(l)) return 'bet';
   if(/¥/.test(v)||v==='なし') return 'cost';
   return 'proc';
@@ -3665,7 +3666,7 @@ function D_compute(qty,men,W,H,des,matP,lamiP,margin){
   const extraCost=extraFixed+extraUnit*qty;
   // 合計（刃型除く）、ロール時は全体×1.1
   const baseTotal=paperCost+lamiCost+printCost+slitCost+nukiCost+hansuriCost+desCost+foilCost+varCost+ijCost+extraCost;
-  const total=D_S.finish==='roll'?baseTotal*G.rollMult:baseTotal;
+  const total=D_S.finish==='roll'?baseTotal*G.rollMult:D_S.finish==='allcut'?baseTotal*G.allcutTotalMult:baseTotal;
   const sell=D_c100(total/(1-margin/100));
   // 原価率 = (材料仕入れ×1.2 + 印刷原価) ÷ 売価
   const shiirePaper=paperM2*matP*D_MAT_SHIIRE;
@@ -3699,7 +3700,7 @@ function D_buildMenCards(W,H,qty,patterns,bestIdx){
       <div class="men-radio"></div>
       <div class="men-num">${p.men}面</div>
       <div class="men-info">${disabled?reason:`${p.slits}スリット×${p.men}面 ${p.shots}shot　抜き${D_yen(p.nuki)}　刃型${D_yen(p.die)}`}</div>
-      <div class="men-price">${disabled?'—':D_yen(p.nuki+p.die)}</div>`;
+      <div class="men-price" title="原価合計＋刃型代">${disabled?'—':D_yen(p.full)}</div>`;
     list.appendChild(div);
   });
 }
@@ -4067,13 +4068,13 @@ function D_calc(){
     const shots = Math.ceil(qty / m);
     const nuki  = D_calcNuki(shots);
     const die   = D_calcDie(W,H,m);
-    patterns.push({men:m,slits,shots,nuki,die,total:nuki+die});
+    patterns.push({men:m,slits,shots,nuki,die,total:nuki+die,full:D_fullCost(qty,m,W,H,des,matP,lamiP)});
   }
 
-  // 有効パターンのみで最安判定（抜き代＋刃型代）※数量別比較と同じ基準
+  // 有効パターンのみで最安判定（原価合計＋刃型代）※数量別比較と同じ基準
   const validPats = patterns.filter(p=>p.slits>0);
   const bestIdx   = patterns.indexOf(
-    validPats.reduce((best,p)=>p.total<best.total?p:best, validPats[0])
+    validPats.reduce((best,p)=>p.full<best.full?p:best, validPats[0])
   );
 
   // 選択面付け確定（毎回最安を自動選択、手動選択時はD_S.selMenFixed=trueで固定）
@@ -4094,7 +4095,7 @@ function D_calc(){
     printMultiplier,printRaw,printCost,slitCost,nukiCost,hansuriOn,hansuriHon,hansuriCost,dieCost,desCost,foilWmm,foilCost,varCost,ijShots,ijCost,extraCost,
     baseTotal,total,sell,shiirePaper,shiireLami,printGenkaCost,genkaRate}=c;
   const G=R.dg;
-  const finishNote= D_S.finish==='roll'?` [ロール×${G.rollMult}]`:D_S.finish==='allcut'?' [全抜き]':'';
+  const finishNote= D_S.finish==='roll'?` [ロール×${G.rollMult}]`:D_S.finish==='allcut'?` [全抜き×${G.allcutTotalMult}]`:'';
   const profit = sell-total;
   const printFormulaFull=`${calcM.toFixed(1)}m×@${P.pr}×${printMultiplier}倍`;
 
@@ -4193,7 +4194,7 @@ function D_calc(){
     ...(extraCost>0?[{l:'特別加工費', f:`固定¥${(parseFloat(D$('d-extra-fixed').value)||0).toLocaleString()} ＋ ${parseFloat(D$('d-extra-unit').value)||0}円×${qty}枚`, v:D_yen(extraCost)}]:[]),
     {l:'小計',                 f:'—',                                              v:D_yen(baseTotal)},
     ...(D_S.finish==='roll'?[{l:'ロール割増', f:`小計×${G.rollMult}`, v:D_yen(total)}]:[]),
-    ...(D_S.finish==='allcut'?[{l:`全抜き（抜き×${G.allcutMult}込み）`, f:'—', v:D_yen(total)}]:[]),
+    ...(D_S.finish==='allcut'?[{l:'全抜き割増', f:`抜き代×${G.allcutMult}、小計×${G.allcutTotalMult}`, v:D_yen(total)}]:[]),
     {l:'原価合計（刃型除く）', f:'—',                                              v:D_yen(total)},
     ...(margin>0?[
       {l:`粗利${margin}%`,     f:`÷(1-${margin/100})`,                            v:'¥'+sell.toLocaleString()},
@@ -4245,6 +4246,12 @@ function D_resetAll(){
 let D_lots = [0,0,0,0,0,0];
 
 
+// 面付けmのときの総額（原価合計＋刃型代）。最安面付けの判定に使う
+//   ※以前は「抜き代＋刃型代」だけで判定していたため、印刷m数・紙代が増える面付けを選ぶことがあった
+function D_fullCost(qty,m,W,H,des,matP,lamiP){
+  const c=D_compute(qty,m,W,H,des,matP,lamiP,0);
+  return c.total+c.dieCost;
+}
 function D_calcLotResult(qty){
   const W=parseFloat(D$('d-W').value)||0;
   const H=parseFloat(D$('d-H').value)||0;
@@ -4264,12 +4271,8 @@ function D_calcLotResult(qty){
   } else {
     let bestMen=1, bestTotal=Infinity;
     for(let m=1;m<=8;m++){
-      const slits=D_dieSlits(W,m);
-      if(slits===0) continue;
-      const shots=Math.ceil(qty/m);
-      const nuki=D_calcNuki(shots);
-      const die=D_calcDie(W,H,m);
-      const t=nuki+die;
+      if(D_dieSlits(W,m)===0) continue;
+      const t=D_fullCost(qty,m,W,H,des,matP,lamiP);
       if(t<bestTotal){bestTotal=t;bestMen=m;}
     }
     men=bestMen;
