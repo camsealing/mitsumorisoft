@@ -1143,6 +1143,34 @@ body.print-det>*:not(.print-target){display:none!important}
   body.print-det .print-target .modal-foot,body.print-det .print-target .modal-title button{display:none!important}
   .dx-proc[open] summary,.dx-proc summary{display:block}
 }
+/* ===== 🤖 AIアシスタント ===== */
+#ai-fab{position:fixed;right:16px;bottom:30px;z-index:900;background:var(--title1);color:#fff;border:2px solid #fff;box-shadow:3px 3px 0 rgba(0,0,0,.35);font-family:var(--font);font-size:14px;font-weight:700;padding:10px 14px;cursor:pointer;border-radius:24px}
+#ai-fab:active{transform:translate(1px,1px)}
+body:not(.mode-digital):not(.mode-totsu) #ai-fab{display:none}
+#ai-panel{display:none;position:fixed;right:16px;bottom:30px;z-index:950;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 80px);background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2);box-shadow:4px 4px 0 rgba(0,0,0,.35);flex-direction:column;font-family:var(--font)}
+#ai-panel.show{display:flex}
+#ai-panel .ai-title{background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff;font-size:12px;font-weight:700;padding:4px 6px;display:flex;align-items:center;gap:6px}
+#ai-panel .ai-title span{flex:1}
+#ai-panel .ai-title button{background:var(--face);border:1px solid var(--sh2);font-size:11px;padding:0 6px;cursor:pointer;font-family:var(--font)}
+#ai-log{flex:1;overflow-y:auto;padding:8px;background:#fff;margin:4px;border:1px solid var(--sh)}
+.ai-msg{margin:6px 0;padding:7px 9px;font-size:13px;line-height:1.55;max-width:92%;word-break:break-word}
+.ai-msg.me{margin-left:auto;background:#dcecff;border:1px solid #9cc1ee}
+.ai-msg.bot{background:#f4f4f4;border:1px solid #ddd}
+.ai-msg.sys{background:#eaffea;border:1px solid #9c9;font-size:11px}
+.ai-msg.err{background:#fff0f0;border:1px solid #e99;color:#900;font-size:12px}
+.ai-dots::after{content:'…';animation:aidot 1s steps(3) infinite}
+@keyframes aidot{0%{content:'.'}50%{content:'..'}100%{content:'...'}}
+.ai-chips{display:flex;gap:4px;flex-wrap:wrap;padding:0 4px}
+.ai-chips button{font-size:11px;padding:2px 6px;background:#fff;border:1px solid #aaa;cursor:pointer;font-family:var(--font)}
+.ai-in{display:flex;gap:4px;padding:4px}
+.ai-in textarea{flex:1;resize:none;height:46px;font-size:13px!important;padding:4px 6px!important;font-family:var(--font)}
+.ai-in button{font-size:16px;padding:0 10px;cursor:pointer;background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2)}
+#ai-mic.rec{background:#ffb0b0;animation:aipulse 1s infinite}
+@keyframes aipulse{50%{background:#ff6060}}
+#ai-settings{display:none;background:#fffbe6;border:1px solid #d9b860;margin:4px;padding:8px;font-size:11px}
+#ai-settings input{width:100%;font-size:12px!important;padding:3px 5px!important;margin:2px 0 6px}
+@media(max-width:600px){#ai-panel{right:0;left:0;bottom:0;width:100%;max-width:100%;height:70vh;max-height:70vh}#ai-fab{bottom:28px;right:10px}}
+@media print{#ai-fab,#ai-panel{display:none!important}}
 /* 画面の色分け：デジタル＝青、凸版＝緑 */
 body.mode-totsu{--title1:#1f5130;--title2:#4f9160;--desktop:#4d5e46;--sel:#1f5130}
 body.mode-digital #app-header,body.mode-totsu #app-header{border-bottom:4px solid var(--mode-c)}
@@ -1192,7 +1220,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
             <div style="font-size:11px;color:var(--ink3)">CS / ミニ / FUSION</div>
           </button>
       <div style="grid-column:1/-1;text-align:center;margin-top:16px"><button class="rate-btn rate-open" style="padding:6px 18px;font-size:12px" onclick="openRates()">⚙ 工賃設定（単価の変更）</button><div id="rate-top-note" style="font-size:10px;color:#666;margin-top:4px"></div></div>
-      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-14b</b>（この日付になっていなければ再読み込みしてください）</div>
+      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-14c</b>（この日付になっていなければ再読み込みしてください）</div>
       <div style="grid-column:1/-1;text-align:center;font-size:10px;color:#666;margin-top:14px">価格表: マルウ2026/7/1｜新タック2026/6/9｜東日本2026/6/24｜丸昌2026/7/1｜東京タック2026/7/1</div>
       <div id="cmp-area" style="grid-column:1/-1"></div>
         </div>
@@ -2624,6 +2652,263 @@ function printDet(modalId){
   window.print();
   setTimeout(done,1500);
 }
+
+// =====================================================================
+// 🤖 AIアシスタント（①話しかけて見積入力 ②見積の説明）
+//   見積ソフト → GAS（APIキーを保管）→ Claude の順に中継する
+//   GASのURLと社内パスワードは各端末の「🤖 AI → ⚙」で1回入れる（この端末に保存）
+// =====================================================================
+const AI_DEFAULT_URL=''; // GASのURLが決まったらここに入れておくと各端末で入力不要
+const AI_KEY_URL='kamu_ai_url', AI_KEY_PASS='kamu_ai_pass';
+const aiLS={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
+let AI_HIST=[]; // [{role,content}]
+let AI_BUSY=false;
+
+const AI_TOOL={
+  name:'fill_quote',
+  description:'見積ソフトの入力欄に仕様を入れて計算する。ユーザーが言った項目だけを入れる（言っていない項目は入れない）。',
+  input_schema:{type:'object',properties:{
+    app:{type:'string',enum:['digital','totsu'],description:'digital=デジタル（AccurioLabel・オンデマンド）／totsu=凸版（CS・ミニ・FUSION）'},
+    customer:{type:'string',description:'得意先社名'},
+    width_mm:{type:'number',description:'ラベルの幅（横）mm'},
+    height_mm:{type:'number',description:'ラベルの送り（縦）mm'},
+    designs:{type:'integer',description:'デザイン（絵柄）の種類数'},
+    quantities:{type:'array',items:{type:'integer'},maxItems:6,description:'数量（枚）。複数ロットなら複数'},
+    material:{type:'string',description:'表面基材のキーワード（例「PET50 再剥離」「ユポ」「上質」「銀 ツヤ」）'},
+    laminate:{type:'string',description:'ラミネートのキーワード（例「OPP マット」）。ラミなしと言われたら「なし」'},
+    finish:{type:'string',enum:['sheet','roll','allcut','cut'],description:'仕上げ：sheet=シート、roll=ロール、allcut=全抜き、cut=断裁（凸版のみ）'},
+    die:{type:'string',enum:['new','exist'],description:'刃型：new=新規、exist=既存（再型）'},
+    foil:{type:'boolean',description:'箔押しあり'},
+    ij:{type:'boolean',description:'IJ（インクジェット）印刷オプションあり'},
+    back_slit:{type:'integer',description:'裏スリットの本数（なし=0）'},
+    variable:{type:'string',enum:['none','s','l'],description:'デジタルのみ：可変情報 なし/小規模/大規模'},
+    margin_pct:{type:'number',description:'デジタルのみ：粗利率％'},
+    extra_fixed:{type:'number',description:'特別加工費（固定・円）'},
+    extra_unit:{type:'number',description:'特別加工費（1枚あたり・円）'},
+    ink_type:{type:'string',enum:['spot','cmyk','none'],description:'凸版のみ：spot=特色、cmyk=カラー、none=印刷なし（抜きのみ）'},
+    colors:{type:'integer',minimum:1,maximum:8,description:'凸版のみ：色数'},
+    plate:{type:'string',enum:['new','repeat'],description:'凸版のみ：版 new=新版、repeat=再版'},
+    loss:{type:'string',enum:['low','mid','high'],description:'凸版のみ：印刷ロス 少/中/多'},
+  },required:['app']}
+};
+
+function aiCurApp(){
+  if(document.getElementById('digital-app')?.style.display==='block') return 'digital';
+  if(document.getElementById('totsu-app')?.style.display==='block') return 'totsu';
+  return 'none';
+}
+function aiScreenText(app){
+  const root=document.querySelector(app==='digital'?'#digital-app .right':'#totsu-app .right');
+  let t=root?root.innerText:'';
+  t=t.replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
+  return t.slice(0,7000);
+}
+function aiInputText(app){
+  const v=id=>{const e=document.getElementById(id);return e?e.value:'';};
+  const selTxt=id=>{const e=document.getElementById(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].textContent:'';};
+  if(app==='digital') return `サイズ ${v('d-W')}×${v('d-H')}mm／デザイン${v('d-designs')||1}種／数量 ${D_lots.filter(q=>q>0).join('・')||'未入力'}／素材 ${v('d-maker')} ${selTxt('material')}／ラミ ${selTxt('laminate')}／仕上げ ${D_S.finish}／刃型 ${D_S.dietype}／箔 ${D_S.foil}／IJ ${D_S.ij}／粗利 ${v('margin')}%`;
+  if(app==='totsu') return `サイズ ${v('W')}×${v('H')}mm／デザイン${v('designs')||1}種／数量 ${(typeof lots!=='undefined'?lots:[]).filter(q=>q>0).join('・')||'未入力'}／素材 ${v('paper_maker')} ${selTxt('paper_select')}／ラミ ${selTxt('lami_select')}／${S.inktype} ${v('ink_count')}色／機械 ${v('machine')}／仕上げ ${S.shiage}／版 ${S.hanopt}／刃型 ${S.hagata}`;
+  return '（トップ画面）';
+}
+function aiSystem(){
+  return `あなたは有限会社カムシーリング（シール・ラベル印刷）の社内見積ソフトに付いたAIアシスタント。スタッフの質問に、くだけた丁寧すぎない日本語で短く答える。
+できること：
+1) スタッフが仕事の仕様（サイズ・数量・材料・仕上げなど）を言ったら fill_quote ツールで入力欄に入れる。言われていない項目は入れない。どちらの見積か言われなければ、特色・色数・版の話なら凸版(totsu)、オンデマンド・デジタル・小ロット・フルカラー写真ならデジタル(digital)、それ以外は今開いている画面を使う。
+2) 「なぜこの金額？」「安くするには？」などの質問には、渡される【現在の画面】の数字だけを根拠に答える。数字を作らない。画面に無い情報は「画面に出ていない」と言う。
+答え方：結論を先に、2〜6行。金額は画面の表記どおり。安くする提案は、面付け・ロット・材料・仕上げ・ラミ有無など見積ソフトで変えられることに絞る。
+デジタル：AccurioLabel、印刷有効幅280mm、仕上げはシート/ロール(合計×1.1)/全抜き。凸版：CS(3色まで)・ミニ/FUSION(4色まで、超えたら2度通し)、版代・刃型代は初回のみ別途。`;
+}
+function aiAddMsg(role,html){
+  const box=document.getElementById('ai-log');
+  const d=document.createElement('div');
+  d.className='ai-msg '+role;
+  d.innerHTML=html;
+  box.appendChild(d); box.scrollTop=box.scrollHeight;
+  return d;
+}
+function aiEsc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function aiOpen(){
+  document.getElementById('ai-panel').classList.add('show');
+  document.getElementById('ai-fab').style.display='none';
+  if(!aiLS.get(AI_KEY_URL)&&!AI_DEFAULT_URL || !aiLS.get(AI_KEY_PASS)) aiShowSettings(true);
+  setTimeout(()=>document.getElementById('ai-input').focus(),50);
+}
+function aiClose(){document.getElementById('ai-panel').classList.remove('show');document.getElementById('ai-fab').style.display='';}
+function aiShowSettings(show){
+  const s=document.getElementById('ai-settings');
+  s.style.display=show?'block':'none';
+  if(show){document.getElementById('ai-set-url').value=aiLS.get(AI_KEY_URL)||AI_DEFAULT_URL;document.getElementById('ai-set-pass').value=aiLS.get(AI_KEY_PASS);}
+}
+function aiSaveSettings(){
+  aiLS.set(AI_KEY_URL,document.getElementById('ai-set-url').value.trim());
+  aiLS.set(AI_KEY_PASS,document.getElementById('ai-set-pass').value.trim());
+  aiShowSettings(false);
+  aiAddMsg('sys','✔ 設定を保存しました（この端末）');
+}
+function aiClear(){AI_HIST=[];document.getElementById('ai-log').innerHTML='';aiAddMsg('bot',AI_HELLO);}
+const AI_HELLO='やりたいことを話しかけてね。<br>例：「<b>50×80、PET50の再剥離、ロールで3千と1万</b>」<br>例：「<b>この見積、なんでこんなに高いの？</b>」';
+
+async function aiCall(messages){
+  const url=aiLS.get(AI_KEY_URL)||AI_DEFAULT_URL, pass=aiLS.get(AI_KEY_PASS);
+  if(!url||!pass) throw new Error('AIの設定（GASのURL・パスワード）が入っていません。右上の⚙から入れてください。');
+  const res=await fetch(url,{method:'POST',body:JSON.stringify({pass,system:aiSystem(),messages,tools:[AI_TOOL]})});
+  const txt=await res.text();
+  let j; try{j=JSON.parse(txt);}catch(e){throw new Error('AIの応答を読めませんでした（GASの公開設定を確認）');}
+  if(j.error) throw new Error(j.error);
+  return j;
+}
+
+async function aiSend(textArg){
+  if(AI_BUSY) return;
+  const inp=document.getElementById('ai-input');
+  const text=(textArg||inp.value).trim();
+  if(!text) return;
+  inp.value='';
+  aiAddMsg('me',aiEsc(text).replace(/\n/g,'<br>'));
+  const app=aiCurApp();
+  const ctx=`【今開いている画面】${app==='digital'?'デジタル':app==='totsu'?'凸版':'トップ画面'}\n【今の入力】${aiInputText(app)}\n【現在の画面】\n${app==='none'?'（見積画面は開いていない）':aiScreenText(app)}`;
+  const msgs=AI_HIST.slice(-10).concat([{role:'user',content:`${ctx}\n\n【スタッフ】${text}`}]);
+  AI_BUSY=true;
+  const wait=aiAddMsg('bot','<span class="ai-dots">考え中</span>');
+  try{
+    const j=await aiCall(msgs);
+    wait.remove();
+    const texts=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim();
+    const tool=(j.content||[]).find(b=>b.type==='tool_use'&&b.name==='fill_quote');
+    let reply=texts;
+    if(tool){
+      const rep=aiApply(tool.input||{});
+      reply=(texts?texts+'\n\n':'')+rep;
+    }
+    aiAddMsg('bot',aiEsc(reply||'（応答なし）').replace(/\n/g,'<br>'));
+    AI_HIST.push({role:'user',content:text});
+    AI_HIST.push({role:'assistant',content:reply||'（応答なし）'});
+  }catch(err){
+    wait.remove();
+    aiAddMsg('err','⚠ '+aiEsc(err.message||String(err)));
+  }finally{AI_BUSY=false;}
+}
+
+// ---- 入力欄への反映 ----
+function aiClickTog(scope,fn,key,val){
+  const want=`${fn}(this,'${key}',${typeof val==='number'?val:`'${val}'`})`;
+  const b=Array.from(document.querySelectorAll(scope+' button')).find(x=>(x.getAttribute('onclick')||'').replace(/\s/g,'')===want);
+  if(b){b.click();return true;}
+  return false;
+}
+function aiSet(id,val,ev){
+  const e=document.getElementById(id); if(!e) return;
+  if(e.type==='checkbox') e.checked=!!val; else e.value=val;
+  e.dispatchEvent(new Event(ev||'input',{bubbles:true}));
+}
+function aiPickMat(app,kind,q){
+  const isLami=kind==='lami';
+  const cfg=app==='digital'
+    ? (isLami?{maker:'d-lami-maker',item:'laminate',custom:'lami-custom',on:()=>D_onLamiMakerChange()}:{maker:'d-maker',item:'material',custom:'mat-custom',on:()=>D_onMakerChange()})
+    : (isLami?{maker:'lami_maker',item:'lami_select',custom:'lami_manual',on:()=>onLamiMakerChange()}:{maker:'paper_maker',item:'paper_select',custom:'paper_manual',on:()=>onMakerChange()});
+  if(isLami&&/^(なし|無し|ラミなし|none)$/i.test(String(q).trim())){
+    document.getElementById(cfg.maker).value=''; cfg.on(); return {none:true};
+  }
+  const hits=msSearch(isLami?msLamiIdx():msPaperIdx(),q);
+  if(!hits.length) return null;
+  const it=hits[0];
+  const ms=document.getElementById(cfg.maker);
+  ms.value=it.maker; cfg.on();
+  msSelectOption(document.getElementById(cfg.item),it);
+  const cu=document.getElementById(cfg.custom); if(cu) cu.value='';
+  return {it,others:hits.slice(1,4)};
+}
+function aiApply(f){
+  const done=[], warn=[];
+  let app=f.app==='totsu'?'totsu':f.app==='digital'?'digital':aiCurApp();
+  if(app==='none') app='digital';
+  if(aiCurApp()!==app) switchApp(app);
+  const D=app==='digital';
+  const sc=D?'#digital-app':'#totsu-app', fn=D?'D_tog':'tog';
+  if(f.customer){aiSet(D?'d-customer':'t-customer',f.customer);done.push('得意先 '+f.customer);}
+  if(f.width_mm){aiSet(D?'d-W':'W',f.width_mm);}
+  if(f.height_mm){aiSet(D?'d-H':'H',f.height_mm);}
+  if(f.width_mm||f.height_mm) done.push(`サイズ ${f.width_mm||'?'}×${f.height_mm||'?'}mm`);
+  if(f.designs){aiSet(D?'d-designs':'designs',f.designs);done.push(f.designs+'種');}
+  if(f.material){
+    const r=aiPickMat(app,'mat',f.material);
+    if(r&&r.it){done.push(`材料 ${r.it.name}（${r.it.maker}・${r.it.p>0?r.it.p+'円/m²':'要問合せ'}）`);if(r.others.length)warn.push('材料の別候補：'+r.others.map(o=>o.name).join('／'));}
+    else warn.push(`材料「${f.material}」が見つからない → メーカー欄から選んでね`);
+  }
+  if(f.laminate){
+    const r=aiPickMat(app,'lami',f.laminate);
+    if(r&&r.none) done.push('ラミなし');
+    else if(r&&r.it) done.push(`ラミ ${r.it.name}`);
+    else warn.push(`ラミ「${f.laminate}」が見つからない`);
+  }
+  if(D){
+    if(f.finish&&f.finish!=='cut'){aiClickTog(sc,fn,'finish',f.finish);done.push({sheet:'シート',roll:'ロール',allcut:'全抜き'}[f.finish]);}
+    if(f.finish==='cut') warn.push('断裁は凸版だけ');
+    if(f.die){aiClickTog(sc,fn,'dietype',f.die);done.push('刃型 '+(f.die==='new'?'新規':'既存'));}
+    if(f.foil!==undefined){aiClickTog(sc,fn,'foil',f.foil?'yes':'none');if(f.foil)done.push('箔押し');}
+    if(f.ij!==undefined){aiClickTog(sc,fn,'ij',f.ij?'yes':'none');if(f.ij)done.push('IJ');}
+    if(f.variable){aiClickTog(sc,fn,'variable',f.variable);if(f.variable!=='none')done.push('可変'+(f.variable==='s'?'小':'大'));}
+    if(f.back_slit!==undefined){aiSet('d-hansuri-chk',f.back_slit>0,'change');if(f.back_slit>0){aiSet('d-hansuri-hon',f.back_slit);done.push('裏スリット'+f.back_slit+'本/列');}}
+    if(f.margin_pct!==undefined){aiSet('margin',Math.max(0,Math.min(70,Math.round(f.margin_pct))));done.push('粗利'+f.margin_pct+'%');}
+    if(f.extra_fixed!==undefined){aiSet('d-extra-fixed',f.extra_fixed||'');}
+    if(f.extra_unit!==undefined){aiSet('d-extra-unit',f.extra_unit||'');}
+  } else {
+    if(f.ink_type){aiClickTog(sc,fn,'inktype',{spot:'特色',cmyk:'カラー',none:'抜きのみ'}[f.ink_type]);done.push({spot:'特色',cmyk:'カラー',none:'印刷なし（抜きのみ）'}[f.ink_type]);}
+    if(f.colors&&f.ink_type!=='none'&&f.ink_type!=='cmyk'){aiSet('ink_count',String(f.colors),'change');done.push(f.colors+'色');}
+    if(f.finish){aiClickTog(sc,fn,'shiage',{sheet:'シート',roll:'ロール',allcut:'全抜き',cut:'断裁'}[f.finish]);done.push({sheet:'シート',roll:'ロール',allcut:'全抜き',cut:'断裁'}[f.finish]);}
+    if(f.plate){aiClickTog(sc,fn,'hanopt',f.plate==='new'?'新版':'再版');done.push(f.plate==='new'?'新版':'再版');}
+    if(f.die){aiClickTog(sc,fn,'hagata',f.die==='new'?'新型':'再型');done.push(f.die==='new'?'新型':'再型');}
+    if(f.loss){aiClickTog(sc,fn,'loss',{low:500,mid:1000,high:2000}[f.loss]);}
+    if(f.foil!==undefined){aiSet('haku_chk',!!f.foil,'change');if(f.foil)done.push('箔押し');}
+    if(f.ij!==undefined){aiSet('ij_chk',!!f.ij,'change');if(f.ij)done.push('IJ');}
+    if(f.back_slit!==undefined){aiSet('hansuri_chk',f.back_slit>0,'change');if(f.back_slit>0){aiSet('hansuri_hon',f.back_slit);done.push('裏スリット'+f.back_slit+'本');}}
+    if(f.extra_fixed!==undefined) aiSet('extra_fixed',f.extra_fixed||'');
+    if(f.extra_unit!==undefined) aiSet('extra_unit',f.extra_unit||'');
+  }
+  if(Array.isArray(f.quantities)&&f.quantities.length){
+    const q=f.quantities.slice(0,6);
+    for(let i=0;i<6;i++){
+      const v=q[i]?String(q[i]):'';
+      const el=document.getElementById((D?'d-lot':'lot')+i); if(el) el.value=v;
+      if(D) D_onLotInput(i,v); else onLotInput(i,v);
+    }
+    done.push('数量 '+q.map(x=>x.toLocaleString()).join('・')+'枚');
+  }
+  try{ if(D) D_calc(); else calc(); }catch(e){}
+  try{ if(typeof autoSave==='function') autoSave(); }catch(e){}
+  // 結果を読み上げ
+  const res=[];
+  for(let i=0;i<6;i++){
+    const q=D?D_lots[i]:(typeof lots!=='undefined'?lots[i]:0);
+    if(!q) continue;
+    const g=document.getElementById((D?'d-lr':'lr')+i+'-grand'), u=document.getElementById((D?'d-lr':'lr')+i+'-unit');
+    if(g&&g.textContent.trim()!=='—') res.push(`${q.toLocaleString()}枚 → ${g.textContent.trim()}（@${u?u.textContent.trim():''}）`);
+  }
+  let out=`✔ ${D?'デジタル':'凸版'}に入れたよ：${done.join('、')||'（変更なし）'}`;
+  if(res.length) out+='\n'+res.join('\n')+'\n（版・刃型込みの合計）';
+  if(warn.length) out+='\n⚠ '+warn.join('\n⚠ ');
+  return out;
+}
+
+// ---- 音声入力 ----
+let AI_REC=null;
+function aiMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const btn=document.getElementById('ai-mic');
+  if(!SR){aiAddMsg('err','⚠ このブラウザは音声入力に対応していません（Chrome・Safariなら使えます）');return;}
+  if(AI_REC){AI_REC.stop();return;}
+  const r=new SR(); r.lang='ja-JP'; r.interimResults=true; r.continuous=false;
+  const inp=document.getElementById('ai-input'); const base=inp.value;
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;inp.value=(base?base+' ':'')+t;};
+  r.onend=()=>{AI_REC=null;btn.classList.remove('rec');if(inp.value.trim())aiSend();};
+  r.onerror=()=>{AI_REC=null;btn.classList.remove('rec');};
+  AI_REC=r; btn.classList.add('rec'); r.start();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const inp=document.getElementById('ai-input');
+  if(inp) inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend();}});
+  const log=document.getElementById('ai-log'); if(log&&!log.children.length) aiAddMsg('bot',AI_HELLO);
+});
 
 // =====================================================================
 // 🔍 材料検索（全メーカー横断）
@@ -5096,6 +5381,28 @@ function goTop(){
       <button class="sub-btn-go" onclick="D_generateSubmissionQuote()">見積書を作成</button>
       <button class="sub-btn-cancel" onclick="D_closeSubmissionPrompt()">キャンセル</button>
     </div>
+  </div>
+</div>
+<!-- ===== 🤖 AIアシスタント ===== -->
+<button id="ai-fab" onclick="aiOpen()">🤖 AIに頼む</button>
+<div id="ai-panel">
+  <div class="ai-title"><span>🤖 見積AIアシスタント</span><button onclick="aiClear()" title="会話を消す">消去</button><button onclick="aiShowSettings(document.getElementById('ai-settings').style.display!=='block')" title="接続設定">⚙</button><button onclick="aiClose()">✕</button></div>
+  <div id="ai-settings">
+    <b>接続設定（この端末に保存）</b><br>
+    GASのURL（…/exec）<input type="url" id="ai-set-url" placeholder="https://script.google.com/macros/s/…/exec">
+    社内パスワード<input type="password" id="ai-set-pass" placeholder="社長から聞いたパスワード">
+    <button class="modal-btn" style="margin:0" onclick="aiSaveSettings()">保存</button>
+  </div>
+  <div id="ai-log"></div>
+  <div class="ai-chips">
+    <button onclick="aiSend('この見積の内訳をざっくり説明して')">内訳を説明</button>
+    <button onclick="aiSend('この見積をもっと安くするには？')">安くするには？</button>
+    <button onclick="aiSend('一番お得なロットはどれ？')">お得なロットは？</button>
+  </div>
+  <div class="ai-in">
+    <textarea id="ai-input" placeholder="例：50×80 PET50再剥離 ロール 3000と1万"></textarea>
+    <button id="ai-mic" onclick="aiMic()" title="音声で入力">🎤</button>
+    <button onclick="aiSend()" title="送る">➤</button>
   </div>
 </div>
 <!-- ===== ⚙ 工賃設定モーダル ===== -->
