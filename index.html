@@ -1220,7 +1220,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
             <div style="font-size:11px;color:var(--ink3)">CS / ミニ / FUSION</div>
           </button>
       <div style="grid-column:1/-1;text-align:center;margin-top:16px"><button class="rate-btn rate-open" style="padding:6px 18px;font-size:12px" onclick="openRates()">⚙ 工賃設定（単価の変更）</button><div id="rate-top-note" style="font-size:10px;color:#666;margin-top:4px"></div></div>
-      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-14c</b>（この日付になっていなければ再読み込みしてください）</div>
+      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-15e</b>（この日付になっていなければ再読み込みしてください）</div>
       <div style="grid-column:1/-1;text-align:center;font-size:10px;color:#666;margin-top:14px">価格表: マルウ2026/7/1｜新タック2026/6/9｜東日本2026/6/24｜丸昌2026/7/1｜東京タック2026/7/1</div>
       <div id="cmp-area" style="grid-column:1/-1"></div>
         </div>
@@ -1553,7 +1553,20 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
       <label>箔押し ※ONで抜き加工賃×<span class="rv" data-k="dg.foilNukiMult">1.85</span></label>
       <div class="tg">
         <button class="tb on" onclick="D_tog(this,'foil','none')">なし</button>
-        <button class="tb" onclick="D_tog(this,'foil','yes')">あり（@<span class="rv" data-k="dg.foilRate">170</span>円/m² + 抜き×<span class="rv" data-k="dg.foilNukiMult">1.85</span>）</button>
+        <button class="tb" onclick="D_tog(this,'foil','yes')">あり（抜き×<span class="rv" data-k="dg.foilNukiMult">1.85</span>）</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap">
+        <span style="font-size:11px;white-space:nowrap">箔単価</span>
+        <input type="number" id="d-foil-rate" min="0" step="any" style="width:90px" placeholder="170" oninput="D_calc()">
+        <span style="font-size:11px">円/m²（空欄＝<span class="rv" data-k="dg.foilRate">170</span>円）　使用量＝ラベル面積×<span class="rv" data-k="dg.foilLoss">1.3</span>、×掛率<span class="rv" data-k="dg.matMult">1.2</span></span>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:700">
+        <input type="checkbox" id="d-sfoil" onchange="D_calc()" style="width:auto"> 特殊箔（ロール買い：最低 <span class="rv" data-k="sfoil.w">620</span>mm×<span class="rv" data-k="sfoil.len">120</span>m）
+      </label>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap">
+        <span style="font-size:11px;white-space:nowrap">特殊箔 1本の金額</span>
+        <input type="number" id="d-sfoil-price" min="0" step="any" style="width:100px" placeholder="15000" oninput="D_calc()">
+        <span style="font-size:11px">円（空欄＝¥<span class="rv" data-k="sfoil.price">15,000</span>）</span>
       </div>
     </div>
     <div class="fg">
@@ -1996,7 +2009,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
       <label style="display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap">
         <input type="checkbox" id="haku_chk" onchange="$(`haku_row`).style.display=this.checked?`block`:`none`;calc()"> 箔押しあり
       </label>
-      <span style="font-size:11px;color:var(--ink3)">材料@<span class="rv" data-k="tt.hakuRate">170</span>円/m²・加工賃CS2色・箔版代×2（最低¥<span class="rv" data-k="tt.hakuHanMin">4,000</span>）</span>
+      <span style="font-size:11px;color:var(--ink3)">箔材料＝ラベル面積×<span class="rv" data-k="tt.hakuLoss">1.3</span>×箔単価×1.2・加工賃CS<span class="rv" data-k="tt.hakuKochiColors">2</span>色・箔版代×<span class="rv" data-k="tt.hakuHanMult">2</span>（最低¥<span class="rv" data-k="tt.hakuHanMin">4,000</span>）</span>
     </div>
     <div class="fg" style="margin-bottom:12px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -2008,6 +2021,19 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
       <div class="note ij-unset" style="color:#c00">⚠ IJの単価がまだ入っていません → <a style="color:#00c;cursor:pointer;text-decoration:underline" onclick="openRates('ij')">⚙ 工賃設定</a></div>
     </div>
     <div id="haku_row" style="display:none">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <span style="font-size:11px;white-space:nowrap">箔単価</span>
+        <input type="number" id="haku_rate" min="0" step="any" style="width:90px" placeholder="170" oninput="calc()">
+        <span style="font-size:11px">円/m²（空欄＝<span class="rv" data-k="tt.hakuRate">170</span>円）　使用量＝ラベル面積×<span class="rv" data-k="tt.hakuLoss">1.3</span>、×掛率<span class="rv" data-k="tt.matMult">1.2</span></span>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;margin:-4px 0 10px;font-size:12px;font-weight:700">
+        <input type="checkbox" id="t_sfoil" onchange="calc()" style="width:auto"> 特殊箔（ロール買い：最低 <span class="rv" data-k="sfoil.w">620</span>mm×<span class="rv" data-k="sfoil.len">120</span>m）
+      </label>
+      <div style="display:flex;align-items:center;gap:8px;margin:-4px 0 10px;flex-wrap:wrap">
+        <span style="font-size:11px;white-space:nowrap">特殊箔 1本の金額</span>
+        <input type="number" id="t_sfoil_price" min="0" step="any" style="width:100px" placeholder="15000" oninput="calc()">
+        <span style="font-size:11px">円（空欄＝¥<span class="rv" data-k="sfoil.price">15,000</span>）</span>
+      </div>
       <div class="fg">
         <label>箔版オプション</label>
         <div class="tg">
@@ -2332,13 +2358,15 @@ const RATE_DEFAULTS={
   //   通し数：凸版＝実通し数／デジタル＝ dgBasis（print=印刷ショット / die=抜きショット）
   ij:{base:0, perShot:0, dgBasis:'print'},
   // デジタル共通（AL・IJ）
-  dg:{matMult:1.2, sr:4, smin:1000, hansuri:4, nShot:1, nb:5000, nmin:6000, foilNukiMult:1.85, foilRate:170,
+  dg:{matMult:1.2, sr:4, smin:1000, hansuri:4, nShot:1, nb:5000, nmin:6000, foilNukiMult:1.85, foilRate:170, foilLoss:1.3,
       allcutMult:1.5, allcutTotalMult:1.1, rollMult:1.1, da:1500, varS:30000, varL:50000},
   // 刃型代 係数（凸版・デジタル共通）  刃型代 = 周長による基本額 × a × b × 面数
   die:{a:1.15, b:1.2, min:1500},
+  // 特殊箔：ロール単位で買う（最低1本）。必要本数＝使用量÷(幅×長さ) 切り上げ
+  sfoil:{w:620, len:120, price:15000},
   // 凸版
   tt:{matMult:1.2, cs:CS_TBL, fs:FS_TBL, over30k:1.8, hanMult:1.3, hanMinSpot:2000, hanMinColor:12000,
-      hakuHanMin:4000, hankae:1500, irokae:2500, rollRate:0.1, allcutRate:0.4, cutRate:3.5, hansuri:4, hakuRate:170,
+      hakuHanMin:4000, hankae:1500, irokae:2500, rollRate:0.1, allcutRate:0.4, cutRate:3.5, hansuri:4, hakuRate:170, hakuLoss:1.3, hakuKochiColors:2, hakuHanMult:2,
       nukiOnlyMult:0.8}
 };
 const rClone=o=>JSON.parse(JSON.stringify(o));
@@ -2421,11 +2449,22 @@ const RATE_UI=[
     ['allcutMult','全抜き 抜き代倍率','倍'],
     ['allcutTotalMult','全抜き 合計倍率','倍','抜き代を上げたあと合計全体に掛ける（ロールと同じ1.1なら必ずロールより高くなる）'],
     ['rollMult','ロール仕上げ 合計倍率','倍'],
-    ['foilNukiMult','箔押しあり 抜き代倍率','倍'],
-    ['foilRate','箔材料','円/m²'],
     ['da','複数デザイン 1種追加ごと','円'],
     ['varS','可変情報 小規模','円'],
     ['varL','可変情報 大規模','円'],
+  ]},
+  {k:'foil',t:'箔押し（凸版・デジタル）',note:'箔材料費 ＝ ラベル面積（縦×横×枚数）× ロス倍率 × 箔単価 × 材料掛率。特殊箔にチェックしたときは ＝ 必要本数 × 1本の金額 × 材料掛率（必要本数＝箔使用量÷ロール1本の㎡ を切り上げ、最低1本）。箔単価・特殊箔の金額は見積ごとに画面でも変更可',rows:[
+    ['tt.hakuRate','凸版：箔単価（初期値）','円/m²'],
+    ['tt.hakuLoss','凸版：箔 ロス倍率','倍'],
+    ['tt.hakuKochiColors','凸版：箔加工賃','色分','CS印刷工賃表の何色分で計算するか'],
+    ['tt.hakuHanMult','凸版：箔版代 倍率','倍','特色1色の版代 × この倍率'],
+    ['tt.hakuHanMin','凸版：箔版代 最低','円'],
+    ['dg.foilRate','デジタル：箔単価（初期値）','円/m²'],
+    ['dg.foilLoss','デジタル：箔 ロス倍率','倍'],
+    ['dg.foilNukiMult','デジタル：箔ありの抜き代倍率','倍'],
+    ['sfoil.w','特殊箔：ロール幅','mm'],
+    ['sfoil.len','特殊箔：ロール長さ','m'],
+    ['sfoil.price','特殊箔：1本の金額（初期値）','円'],
   ]},
   {k:'die',t:'刃型代（凸版・デジタル共通）',note:'刃型代 ＝ 基本額 × 係数A × 係数B × 面数（最低額あり）。基本額：縦＋横が125mm以下＝(縦＋横)×16／250mm以下＝(縦＋横)×8＋1,000／それ以上＝(縦＋横)×10＋500',rows:[
     ['a','係数A','倍'],
@@ -2440,11 +2479,9 @@ const RATE_UI=[
     ['allcutRate','全抜き 割増率','（小計×）','0.4 ＝ 4割増'],
     ['cutRate','断裁','円/通し'],
     ['hansuri','裏スリット','円/m・本'],
-    ['hakuRate','箔材料','円/m²'],
     ['hanMult','版代 掛率','倍'],
     ['hanMinSpot','版代 最低（特色1色あたり）','円'],
     ['hanMinColor','版代 最低（カラー）','円'],
-    ['hakuHanMin','箔版代 最低','円'],
     ['over30k','30,000通し以上の印刷単価','円/通し'],
     ['nukiOnlyMult','抜きのみ 工賃の倍率','倍','1色の印刷工賃 × この倍率'],
     ['@cs','CS・ミニ 印刷工賃表'],
@@ -2477,7 +2514,9 @@ function renderRateForm(){
     const plain=sec.rows.filter(r=>r[0][0]!=='@');
     h+='<div class="rate-grid">';
     plain.forEach(([key,label,unit,hint])=>{
-      h+=`<label class="rate-f"><span class="rl">${label}${unit?`（${unit}）`:''}${hint?`<small>${hint}</small>`:''}</span>${rInput(sec.k+'.'+key,d[sec.k][key],D[sec.k][key])}</label>`;
+      const path=key.includes('.')?key:sec.k+'.'+key;
+      const [g,kk]=path.split('.');
+      h+=`<label class="rate-f"><span class="rl">${label}${unit?`（${unit}）`:''}${hint?`<small>${hint}</small>`:''}</span>${rInput(path,d[g][kk],D[g][kk])}</label>`;
     });
     h+='</div>';
     sec.rows.filter(r=>r[0][0]==='@').forEach(([key,label])=>{
@@ -2553,6 +2592,12 @@ function applyRates(d){
 }
 function resetRateSec(k){
   const {d}=readRateForm();
+  const sec=RATE_UI.find(x=>x.k===k);
+  if(sec&&!RATE_DEFAULTS[k]){
+    // 複数グループの項目を集めた欄（箔押しなど）は、その欄の項目だけ戻す
+    sec.rows.forEach(r=>{const [g,kk]=r[0].split('.');if(kk&&RATE_DEFAULTS[g]) d[g][kk]=rClone(RATE_DEFAULTS[g][kk]);});
+    rateDraft=d;renderRateForm();return;
+  }
   d[k]=rClone(RATE_DEFAULTS[k]);
   rateDraft=d;renderRateForm();
 }
@@ -3114,7 +3159,7 @@ function calcHakuHanDai(yokoCm,tateCm){
   // 箔版代 = 通常版代計算×2・最低4000円・下2桁切り捨て
   const area=(tateCm+1)*(yokoCm+1);
   const s = area>=300 ? area*9+2400 : area*17; // 特色1色相当
-  const raw = Math.max(s*R.tt.hanMult*2, R.tt.hakuHanMin);
+  const raw = Math.max(s*R.tt.hanMult*R.tt.hakuHanMult, R.tt.hakuHanMin);
   return Math.floor(raw/100)*100;
 }
 function calcHanDai(yokoCm,tateCm,colors,inktype){
@@ -3154,6 +3199,17 @@ function getYobiM(mH,lossShot){
 }
 
 // 箔版代（初回のみ・別途）。箔材料費・箔加工賃は calcOneLot の total に含まれているので足さないこと
+// 特殊箔のロール本数と金額
+//   priceId：画面の「1本の金額」欄。空欄なら工賃設定の価格
+function sfoilPrice(priceId){const e=document.getElementById(priceId);const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>=0?v:R.sfoil.price;}
+function sfoilCalc(useM2,matMult,priceId){
+  const per=(R.sfoil.w/1000)*R.sfoil.len;
+  const rolls=Math.max(1,Math.ceil(useM2/per-1e-9));
+  const price=sfoilPrice(priceId);
+  return {rolls,per,price,cost:rolls*price*matMult};
+}
+function sfoilLabel(r,matMult){return `特殊箔 ${R.sfoil.w}mm×${R.sfoil.len}m（${r.per.toFixed(1)}㎡）×${r.rolls}本×¥${r.price.toLocaleString()}×${matMult}`;}
+function T_hakuRate(){const e=$('haku_rate');const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>=0?v:R.tt.hakuRate;}
 function T_hakuHan(r){return ($('haku_chk')&&$('haku_chk').checked&&S.hakuhan==='新版')?(r.hakuHanDai||0):0;}
 function calcOneLot(shot,mW,mH){
   mW=mW||1; mH=mH||1;
@@ -3214,12 +3270,14 @@ function calcOneLot(shot,mW,mH){
   let hansuriHi=0;
   if($('hansuri_chk').checked){const hon=parseInt($('hansuri_hon').value)||1;hansuriHi=Math.round(hon*R.tt.hansuri*rollLen);}
   // 箔押し
-  let hakuZairyoHi=0,hakuKochiHi=0,hakuHanDai=0;
+  let hakuZairyoHi=0,hakuKochiHi=0,hakuHanDai=0,hakuSfoil=null;
   if($('haku_chk').checked){
-    // 箔材料費: W×H(m²) × 実通し数 × @170
-    hakuZairyoHi=Math.round((w/1000)*(h/1000)*realShot*R.tt.hakuRate);
+    // 箔材料費: ラベル面積(W×H×枚数) × ロス倍率(1.3) ＝ 使用量(㎡) × 箔単価 × 材料掛率(1.2)
+    const hakuUseM2=(w/1000)*(h/1000)*shot*R.tt.hakuLoss;
+    if($('t_sfoil')&&$('t_sfoil').checked){ hakuSfoil=sfoilCalc(hakuUseM2,R.tt.matMult,'t_sfoil_price'); hakuZairyoHi=Math.round(hakuSfoil.cost); }
+    else hakuZairyoHi=Math.round(hakuUseM2*T_hakuRate()*R.tt.matMult);
     // 箔加工賃: CS2色単価で計算
-    hakuKochiHi=calcInsatsu(realShot,2,'CS');
+    hakuKochiHi=calcInsatsu(realShot,Math.max(1,Math.min(4,Math.round(R.tt.hakuKochiColors))),'CS');
     // 箔版代: 初回のみ
     if(S.hakuhan==='新版') hakuHanDai=calcHakuHanDai(useWidth/10,pitch/10);
   }
@@ -3232,7 +3290,7 @@ function calcOneLot(shot,mW,mH){
   const total=shokei+shiageHi+hansuriHi+hakuZairyoHi+hakuKochiHi+extraCostT+ijHi;
   return{zairyoHi,lamiHi,insatsuHi,hanDai,hankaeHi,hagataDai,shiageHi,hansuriHi,ijHi,
     hakuZairyoHi,hakuKochiHi,hakuHanDai,
-    total,unitPrice:total/shot,realShot,lossShot,totalShot,colors,passCols,passes,nukiOnly,
+    total,unitPrice:total/shot,shot,hakuSfoil,realShot,lossShot,totalShot,colors,passCols,passes,nukiOnly,
     realRollRaw,yobiM,totalRollRaw,rollLen,
     useWidth,pitch,machine,shokei,mW,mH,totalMen};
 }
@@ -3397,7 +3455,7 @@ function calc(){
     const hakuOn=$('haku_chk').checked;
     $('bg-haku').style.display=hakuOn?'block':'none';
     if(hakuOn){
-      set('s-haku-zairyo',`${w}mm×${h}mm×${r.realShot}通し×@${R.tt.hakuRate}`);
+      set('s-haku-zairyo',r.hakuSfoil?sfoilLabel(r.hakuSfoil,R.tt.matMult):`ラベル${((w/1000)*(h/1000)*r.shot).toFixed(1)}m²×${R.tt.hakuLoss}×@${T_hakuRate()}×${R.tt.matMult}`);
       set('v-haku-zairyo',yen(r.hakuZairyoHi));
       set('s-haku-kochi',`CS2色/${r.realShot}通し`);
       set('v-haku-kochi',yen(r.hakuKochiHi));
@@ -3433,6 +3491,7 @@ function calc(){
       {l:'刃型代',f:S.hagata==='新型'?`周長${h+w}mm×${r.totalMen}面（総面付）`:'再型',v:S.hagata==='新型'?yen(r.hagataDai):'¥0'},
       {l:'仕上げ',f:S.shiage,v:r.shiageHi>0?yen(r.shiageHi):'なし'},
       ...($('hansuri_chk').checked?[{l:'裏スリット',f:`${$('hansuri_hon').value}本×${R.tt.hansuri}円×${r.rollLen}m`,v:yen(r.hansuriHi)}]:[]),
+    ...($('haku_chk').checked?[{l:r.hakuSfoil?'箔材料費（特殊箔）':'箔材料費',f:`ラベル面積 ${$('W').value}×${$('H').value}mm×${r.shot}枚 ×ロス${R.tt.hakuLoss} `+(r.hakuSfoil?'→ '+sfoilLabel(r.hakuSfoil,R.tt.matMult):`×@${T_hakuRate()}円×${R.tt.matMult}`),v:yen(r.hakuZairyoHi)},{l:'箔加工賃',f:`CS ${R.tt.hakuKochiColors}色の工賃 / 実${r.realShot}通し`,v:yen(r.hakuKochiHi)}]:[]),
       ...(r.ijHi>0?[{l:'IJ印刷',f:`基本料¥${R.ij.base.toLocaleString()}＋${r.realShot}通し×@${R.ij.perShot}`,v:yen(r.ijHi)}]:[]),
       {l:'合計（刃型除く）',f:'—',v:yen(r.total)},
     ];
@@ -3543,6 +3602,7 @@ function buildTotsuDetContent(shot){
     {l:'刃型代',f:S.hagata==='新型'?`周長${h+w}mm×${r.totalMen}面`:'再型',v:S.hagata==='新型'?yen(r.hagataDai):'¥0'},
     {l:'仕上げ',f:S.shiage,v:r.shiageHi>0?yen(r.shiageHi):'なし'},
     ...($('hansuri_chk').checked?[{l:'裏スリット',f:`${$('hansuri_hon').value}本×${R.tt.hansuri}円×${r.rollLen}m`,v:yen(r.hansuriHi)}]:[]),
+    ...($('haku_chk').checked?[{l:r.hakuSfoil?'箔材料費（特殊箔）':'箔材料費',f:`ラベル面積 ${$('W').value}×${$('H').value}mm×${r.shot}枚 ×ロス${R.tt.hakuLoss} `+(r.hakuSfoil?'→ '+sfoilLabel(r.hakuSfoil,R.tt.matMult):`×@${T_hakuRate()}円×${R.tt.matMult}`),v:yen(r.hakuZairyoHi)},{l:'箔加工賃',f:`CS ${R.tt.hakuKochiColors}色の工賃 / 実${r.realShot}通し`,v:yen(r.hakuKochiHi)}]:[]),
     ...(r.ijHi>0?[{l:'IJ印刷',f:`基本料¥${R.ij.base.toLocaleString()}＋${r.realShot}通し×@${R.ij.perShot}`,v:yen(r.ijHi)}]:[]),
     {l:'合計（刃型除く）',f:'—',v:yen(r.total)},
     ...(T_hakuHan(r)>0?[{l:'箔版代（別途）',f:'初回のみ',v:yen(T_hakuHan(r))}]:[]),
@@ -3683,6 +3743,9 @@ function resetAll(){
   if($('nukionly_note'))$('nukionly_note').style.display='none';
   if($('han_opt_row'))$('han_opt_row').style.display='';
   if($('haku_chk'))$('haku_chk').checked=false;
+  if($('haku_rate'))$('haku_rate').value='';
+  if($('t_sfoil'))$('t_sfoil').checked=false;
+  if($('t_sfoil_price'))$('t_sfoil_price').value='';
   if($('haku_row'))$('haku_row').style.display='none';
   if($('bg-haku'))$('bg-haku').style.display='none';
   if($('ij_chk'))$('ij_chk').checked=false;
@@ -3936,7 +3999,13 @@ function D_compute(qty,men,W,H,des,matP,lamiP,margin){
   // ⑤ オプション
   const desCost=(des-1)*G.da;
   const foilWmm=lamiP>0?lamiWmm:Math.ceil((W*men+3*(men-1)+10)/5)*5;
-  const foilCost=D_S.foil==='yes'?(foilWmm/1000)*calcM*G.foilRate:0;
+  // 箔材料 = ラベル面積 × ロス倍率(1.3) ＝ 使用量(㎡) × 箔単価 × 材料掛率(1.2)
+  const foilRate=(()=>{const e=D$('d-foil-rate');const v=e?parseFloat(e.value):NaN;return isFinite(v)&&v>=0?v:G.foilRate;})();
+  const foilLabelM2=(W/1000)*(H/1000)*qty;
+  const foilUseM2=foilLabelM2*G.foilLoss;
+  const sfoilOn=D_S.foil==='yes'&&!!(D$('d-sfoil')&&D$('d-sfoil').checked);
+  const sfoil=sfoilOn?sfoilCalc(foilUseM2,G.matMult,'d-sfoil-price'):null;
+  const foilCost=D_S.foil==='yes'?(sfoilOn?sfoil.cost:foilUseM2*foilRate*G.matMult):0;
   const varCost=D_S.variable==='s'?G.varS:D_S.variable==='l'?G.varL:0;
   // IJ印刷（オプション）= 基本料 + 通し工賃 × 通し数
   const ijShots=R.ij.dgBasis==='die'?shots:printShots;
@@ -3961,7 +4030,7 @@ function D_compute(qty,men,W,H,des,matP,lamiP,margin){
   const genkaRate=sell>0?(genka/sell*100):0;
   return {P,men,slits,shots,nukiCost,dieCost,printCols,dieW,printRem,printShots,realM,calcM,orderM,
     paperM2,paperCost,lamiCost,lamiOrderM,lamiM2,lamiWmm,printMultiplier,printRaw,printCost,
-    slitCost,hansuriOn,hansuriHon,hansuriCost,desCost,foilWmm,foilCost,varCost,ijShots,ijCost,extraCost,baseTotal,total,sell,
+    slitCost,hansuriOn,hansuriHon,hansuriCost,desCost,foilWmm,foilRate,foilLabelM2,foilUseM2,sfoilOn,sfoil,foilCost,varCost,ijShots,ijCost,extraCost,baseTotal,total,sell,
     shiirePaper,shiireLami,printGenkaCost,genka,genkaRate};
 }
 
@@ -4377,7 +4446,7 @@ function D_calc(){
   const margin = parseInt(D$('margin').value)||0;
   const c=D_compute(qty,chosen.men,W,H,des,matP,lamiP,margin);
   const {P,printCols,dieW,printRem,printShots,realM,calcM,orderM,paperM2,paperCost,lamiCost,lamiOrderM,lamiM2,lamiWmm,
-    printMultiplier,printRaw,printCost,slitCost,nukiCost,hansuriOn,hansuriHon,hansuriCost,dieCost,desCost,foilWmm,foilCost,varCost,ijShots,ijCost,extraCost,
+    printMultiplier,printRaw,printCost,slitCost,nukiCost,hansuriOn,hansuriHon,hansuriCost,dieCost,desCost,foilWmm,foilRate,foilLabelM2,foilUseM2,sfoilOn,sfoil,foilCost,varCost,ijShots,ijCost,extraCost,
     baseTotal,total,sell,shiirePaper,shiireLami,printGenkaCost,genkaRate}=c;
   const G=R.dg;
   const finishNote= D_S.finish==='roll'?` [ロール×${G.rollMult}]`:D_S.finish==='allcut'?` [全抜き×${G.allcutTotalMult}]`:'';
@@ -4425,7 +4494,7 @@ function D_calc(){
 
   D_set('s-designs', des>1?`(${des}-1)×¥${G.da.toLocaleString()}`:'1種');
   D_set('v-designs', des>1?D_yen(desCost):'¥0');
-  D_set('s-foil',  D_S.foil==='yes'?`${foilWmm}mm×${calcM.toFixed(1)}m×@${G.foilRate}`:'—');
+  D_set('s-foil',  D_S.foil==='yes'?(sfoilOn?`使用${foilUseM2.toFixed(1)}m² → `+sfoilLabel(sfoil,G.matMult):`ラベル${foilLabelM2.toFixed(1)}m²×${G.foilLoss}=${foilUseM2.toFixed(1)}m²×@${foilRate}×${G.matMult}`):'—');
   D_set('v-foil',  D_S.foil==='yes'?D_yen(foilCost):'¥0');
   D_set('s-var',   {none:'—',s:'小規模',l:'大規模'}[D_S.variable]);
   D_set('v-var',   D_yen(varCost));
@@ -4473,7 +4542,7 @@ function D_calc(){
     ...(hansuriOn?[{l:'裏スリット', f:`${hansuriHon}本×${chosen.slits}列×@${G.hansuri}×${calcM.toFixed(1)}m`, v:D_yen(hansuriCost)}]:[]),
     {l:'刃型代（別途）',       f:D_S.dietype==='exist'?'再版（刃型あり）':`周長${W+H}mm×${chosen.men}面`, v:D_S.dietype==='exist'?'¥0':D_yen(dieCost)},
     ...(des>1?[{l:'複数デザイン', f:`(${des}-1)×¥${G.da.toLocaleString()}`, v:D_yen(desCost)}]:[]),
-    ...(D_S.foil==='yes'?[{l:'箔押し材料', f:`${foilWmm}mm÷1000×${calcM.toFixed(1)}m×@${G.foilRate}`, v:D_yen(foilCost)}]:[]),
+    ...(D_S.foil==='yes'?[{l:sfoilOn?'箔押し材料（特殊箔）':'箔押し材料', f:`ラベル面積 ${W}×${H}mm×${qty}枚=${foilLabelM2.toFixed(2)}m² ×ロス${G.foilLoss}=${foilUseM2.toFixed(2)}m² `+(sfoilOn?'→ '+sfoilLabel(sfoil,G.matMult):`×@${foilRate}円×${G.matMult}`), v:D_yen(foilCost)}]:[]),
     ...(varCost>0?[{l:'可変情報処理', f:D_S.variable==='s'?'小規模':'大規模', v:D_yen(varCost)}]:[]),
     ...(D_S.ij==='yes'?[{l:'IJ印刷', f:`基本料${ijTxt}`, v:D_yen(ijCost)}]:[]),
     ...(extraCost>0?[{l:'特別加工費', f:`固定¥${(parseFloat(D$('d-extra-fixed').value)||0).toLocaleString()} ＋ ${parseFloat(D$('d-extra-unit').value)||0}円×${qty}枚`, v:D_yen(extraCost)}]:[]),
@@ -4520,6 +4589,9 @@ function D_resetAll(){
    'v-paper','v-lami','v-print','v-slit','v-nuki','v-die','v-designs','v-foil','v-var'].forEach(id=>D_set(id,'—'));
   ['i-colw','i-cols','i-rem','i-shots','i-realm','i-calcm','i-orderm','i-lamiorderm'].forEach(id=>D_set(id,'—'));
   if(D$('d-hansuri-chk')){D$('d-hansuri-chk').checked=false;D$('d-hansuri-hon').value='1';}
+  if(D$('d-foil-rate')) D$('d-foil-rate').value='';
+  if(D$('d-sfoil')) D$('d-sfoil').checked=false;
+  if(D$('d-sfoil-price')) D$('d-sfoil-price').value='';
   D_lots = [0,0,0,0,0,0];
   for(let i=0;i<6;i++){const el=D$('d-lot'+i);if(el)el.value='';const sel=D$('d-sp-lot'+i);if(sel)sel.value='';}
   D_syncPressUI();
