@@ -1171,6 +1171,21 @@ body:not(.mode-digital):not(.mode-totsu) #ai-fab{display:none}
 #ai-settings input{width:100%;font-size:12px!important;padding:3px 5px!important;margin:2px 0 6px}
 @media(max-width:600px){#ai-panel{right:0;left:0;bottom:0;width:100%;max-width:100%;height:70vh;max-height:70vh}#ai-fab{bottom:28px;right:10px}}
 @media print{#ai-fab,#ai-panel{display:none!important}}
+/* ===== 選択中の面付け ===== */
+.men-now{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffbe6;border:2px solid #d9a400;padding:8px 10px;margin:6px 0 4px}
+.men-now .mn-k{font-size:11px;font-weight:700;color:#7a5a00}
+.men-now .mn-v{font-size:22px;font-weight:900;color:#000;font-family:var(--mono);line-height:1}
+.men-now .mn-d{font-size:11px;color:#555;flex:1;min-width:160px}
+.men-now .mn-tag{font-size:11px;font-weight:700;padding:2px 8px;color:#fff;white-space:nowrap}
+.men-now .mn-tag.auto{background:#2e8b2e}
+.men-now .mn-tag.manual{background:#c05000}
+.men-now button{font-size:11px;padding:3px 8px;cursor:pointer;font-family:var(--font);background:var(--face);border-top:2px solid var(--hl);border-left:2px solid var(--hl);border-right:2px solid var(--sh2);border-bottom:2px solid var(--sh2)}
+.men-card.best-card::after{content:none!important;display:none!important}
+.men-badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;margin-right:6px;white-space:nowrap;vertical-align:middle}
+.men-badge.rec{background:#ff8800;color:#fff}
+.men-badge.cur{background:#ffcc00;color:#000}
+.men-card .men-price{min-width:120px}
+.lot-men-cell{font-weight:900;font-size:13px}
 /* 画面の色分け：デジタル＝青、凸版＝緑 */
 body.mode-totsu{--title1:#1f5130;--title2:#4f9160;--desktop:#4d5e46;--sel:#1f5130}
 body.mode-digital #app-header,body.mode-totsu #app-header{border-bottom:4px solid var(--mode-c)}
@@ -1220,7 +1235,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
             <div style="font-size:11px;color:var(--ink3)">CS / ミニ / FUSION</div>
           </button>
       <div style="grid-column:1/-1;text-align:center;margin-top:16px"><button class="rate-btn rate-open" style="padding:6px 18px;font-size:12px" onclick="openRates()">⚙ 工賃設定（単価の変更）</button><div id="rate-top-note" style="font-size:10px;color:#666;margin-top:4px"></div></div>
-      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-15e</b>（この日付になっていなければ再読み込みしてください）</div>
+      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-29</b>（この日付になっていなければ再読み込みしてください）</div>
       <div style="grid-column:1/-1;text-align:center;font-size:10px;color:#666;margin-top:14px">価格表: マルウ2026/7/1｜新タック2026/6/9｜東日本2026/6/24｜丸昌2026/7/1｜東京タック2026/7/1</div>
       <div id="cmp-area" style="grid-column:1/-1"></div>
         </div>
@@ -1540,7 +1555,8 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
       <input type="number" id="d-hansuri-hon" value="1" min="1" style="width:60px" oninput="D_calc()">
       <span style="font-size:11px;white-space:nowrap">本 × 列数 × ¥<span class="rv" data-k="dg.hansuri">4</span>/m × 計算用m</span>
     </div>
-    <label style="font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--text3);text-transform:uppercase;">面付け選択（クリックで変更・最安=緑）</label>
+    <label style="font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--text3);text-transform:uppercase;">刃型の面付け（クリックで変更）</label>
+    <div class="men-now" id="d-men-now"></div>
     <div class="men-list" id="d-men-list"><!-- JS生成 --></div>
   </div>
 </div>
@@ -1651,12 +1667,12 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
             <th>単価/枚</th>
           </tr></thead>
           <tbody id="d-lot-tbody">
-            <tr><td><input class="lot-qty-input" id="d-lot0" type="number" placeholder="" oninput="D_onLotInput(0,this.value)"></td><td id="d-lr0-men">—</td><td id="d-lr0-total" class="lot-td-sell">—</td><td id="d-lr0-die" class="lot-td-unit">—</td><td id="d-lr0-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr0-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="d-lot1" type="number" placeholder="" oninput="D_onLotInput(1,this.value)"></td><td id="d-lr1-men">—</td><td id="d-lr1-total" class="lot-td-sell">—</td><td id="d-lr1-die" class="lot-td-unit">—</td><td id="d-lr1-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr1-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="d-lot2" type="number" placeholder="" oninput="D_onLotInput(2,this.value)"></td><td id="d-lr2-men">—</td><td id="d-lr2-total" class="lot-td-sell">—</td><td id="d-lr2-die" class="lot-td-unit">—</td><td id="d-lr2-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr2-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="d-lot3" type="number" placeholder="" oninput="D_onLotInput(3,this.value)"></td><td id="d-lr3-men">—</td><td id="d-lr3-total" class="lot-td-sell">—</td><td id="d-lr3-die" class="lot-td-unit">—</td><td id="d-lr3-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr3-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="d-lot4" type="number" placeholder="" oninput="D_onLotInput(4,this.value)"></td><td id="d-lr4-men">—</td><td id="d-lr4-total" class="lot-td-sell">—</td><td id="d-lr4-die" class="lot-td-unit">—</td><td id="d-lr4-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr4-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="d-lot5" type="number" placeholder="" oninput="D_onLotInput(5,this.value)"></td><td id="d-lr5-men">—</td><td id="d-lr5-total" class="lot-td-sell">—</td><td id="d-lr5-die" class="lot-td-unit">—</td><td id="d-lr5-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr5-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="d-lot0" type="number" placeholder="" oninput="D_onLotInput(0,this.value)"></td><td id="d-lr0-men" class="lot-men-cell">—</td><td id="d-lr0-total" class="lot-td-sell">—</td><td id="d-lr0-die" class="lot-td-unit">—</td><td id="d-lr0-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr0-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="d-lot1" type="number" placeholder="" oninput="D_onLotInput(1,this.value)"></td><td id="d-lr1-men" class="lot-men-cell">—</td><td id="d-lr1-total" class="lot-td-sell">—</td><td id="d-lr1-die" class="lot-td-unit">—</td><td id="d-lr1-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr1-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="d-lot2" type="number" placeholder="" oninput="D_onLotInput(2,this.value)"></td><td id="d-lr2-men" class="lot-men-cell">—</td><td id="d-lr2-total" class="lot-td-sell">—</td><td id="d-lr2-die" class="lot-td-unit">—</td><td id="d-lr2-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr2-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="d-lot3" type="number" placeholder="" oninput="D_onLotInput(3,this.value)"></td><td id="d-lr3-men" class="lot-men-cell">—</td><td id="d-lr3-total" class="lot-td-sell">—</td><td id="d-lr3-die" class="lot-td-unit">—</td><td id="d-lr3-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr3-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="d-lot4" type="number" placeholder="" oninput="D_onLotInput(4,this.value)"></td><td id="d-lr4-men" class="lot-men-cell">—</td><td id="d-lr4-total" class="lot-td-sell">—</td><td id="d-lr4-die" class="lot-td-unit">—</td><td id="d-lr4-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr4-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="d-lot5" type="number" placeholder="" oninput="D_onLotInput(5,this.value)"></td><td id="d-lr5-men" class="lot-men-cell">—</td><td id="d-lr5-total" class="lot-td-sell">—</td><td id="d-lr5-die" class="lot-td-unit">—</td><td id="d-lr5-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="d-lr5-unit" class="lot-td-unit">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -1766,6 +1782,10 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
 
       <!-- 小計・単価・刃型・合計 -->
       <div class="sp-breakdown">
+        <div class="sp-br-row">
+          <span>刃型の面付け</span>
+          <b id="d-v-men">—</b>
+        </div>
         <div class="sp-br-row">
           <span>小計（刃型除く）</span>
           <b id="d-v-cost-total">—</b>
@@ -2054,7 +2074,8 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
         <div class="note">送り方向ピッチがこれを超えると警告（幅は対象外）</div>
       </div>
     </div>
-    <label style="font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink3);">面付けパターン参考（★=先頭ロット最安・各ロットは個別自動最適）</label>
+    <label style="font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink3);">面付け（クリックで変更）</label>
+    <div class="men-now" id="t-men-now"></div>
     <div class="men-list" id="men-list"></div>
   </div>
 </div>
@@ -2096,7 +2117,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
     <div class="detail-body" id="det-body"><div id="det-content">—</div></div>
     <!-- ロット -->
     <div class="lot-box">
-      <div class="lot-head"><span>数量別比較（6パターン・各ロット最適面付け自動）</span></div>
+      <div class="lot-head"><span>数量別比較（6パターン・選択中の面付けで計算）</span></div>
       <div class="lot-table-wrap">
         <table class="lot-table">
           <thead><tr>
@@ -2112,12 +2133,12 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
             <th>単価/枚</th>
           </tr></thead>
           <tbody id="lot-tbody">
-            <tr><td><input class="lot-qty-input" id="lot0" type="number" placeholder="" oninput="onLotInput(0,this.value)"></td><td id="lr0-men">—</td><td id="lr0-w">—</td><td id="lr0-m">—</td><td id="lr0-roll">—</td><td id="lr0-total" class="lot-td-sell">—</td><td id="lr0-han" class="lot-td-unit">—</td><td id="lr0-hag" class="lot-td-unit">—</td><td id="lr0-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr0-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="lot1" type="number" placeholder="" oninput="onLotInput(1,this.value)"></td><td id="lr1-men">—</td><td id="lr1-w">—</td><td id="lr1-m">—</td><td id="lr1-roll">—</td><td id="lr1-total" class="lot-td-sell">—</td><td id="lr1-han" class="lot-td-unit">—</td><td id="lr1-hag" class="lot-td-unit">—</td><td id="lr1-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr1-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="lot2" type="number" placeholder="" oninput="onLotInput(2,this.value)"></td><td id="lr2-men">—</td><td id="lr2-w">—</td><td id="lr2-m">—</td><td id="lr2-roll">—</td><td id="lr2-total" class="lot-td-sell">—</td><td id="lr2-han" class="lot-td-unit">—</td><td id="lr2-hag" class="lot-td-unit">—</td><td id="lr2-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr2-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="lot3" type="number" placeholder="" oninput="onLotInput(3,this.value)"></td><td id="lr3-men">—</td><td id="lr3-w">—</td><td id="lr3-m">—</td><td id="lr3-roll">—</td><td id="lr3-total" class="lot-td-sell">—</td><td id="lr3-han" class="lot-td-unit">—</td><td id="lr3-hag" class="lot-td-unit">—</td><td id="lr3-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr3-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="lot4" type="number" placeholder="" oninput="onLotInput(4,this.value)"></td><td id="lr4-men">—</td><td id="lr4-w">—</td><td id="lr4-m">—</td><td id="lr4-roll">—</td><td id="lr4-total" class="lot-td-sell">—</td><td id="lr4-han" class="lot-td-unit">—</td><td id="lr4-hag" class="lot-td-unit">—</td><td id="lr4-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr4-unit" class="lot-td-unit">—</td></tr>
-            <tr><td><input class="lot-qty-input" id="lot5" type="number" placeholder="" oninput="onLotInput(5,this.value)"></td><td id="lr5-men">—</td><td id="lr5-w">—</td><td id="lr5-m">—</td><td id="lr5-roll">—</td><td id="lr5-total" class="lot-td-sell">—</td><td id="lr5-han" class="lot-td-unit">—</td><td id="lr5-hag" class="lot-td-unit">—</td><td id="lr5-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr5-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="lot0" type="number" placeholder="" oninput="onLotInput(0,this.value)"></td><td id="lr0-men" class="lot-men-cell">—</td><td id="lr0-w">—</td><td id="lr0-m">—</td><td id="lr0-roll">—</td><td id="lr0-total" class="lot-td-sell">—</td><td id="lr0-han" class="lot-td-unit">—</td><td id="lr0-hag" class="lot-td-unit">—</td><td id="lr0-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr0-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="lot1" type="number" placeholder="" oninput="onLotInput(1,this.value)"></td><td id="lr1-men" class="lot-men-cell">—</td><td id="lr1-w">—</td><td id="lr1-m">—</td><td id="lr1-roll">—</td><td id="lr1-total" class="lot-td-sell">—</td><td id="lr1-han" class="lot-td-unit">—</td><td id="lr1-hag" class="lot-td-unit">—</td><td id="lr1-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr1-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="lot2" type="number" placeholder="" oninput="onLotInput(2,this.value)"></td><td id="lr2-men" class="lot-men-cell">—</td><td id="lr2-w">—</td><td id="lr2-m">—</td><td id="lr2-roll">—</td><td id="lr2-total" class="lot-td-sell">—</td><td id="lr2-han" class="lot-td-unit">—</td><td id="lr2-hag" class="lot-td-unit">—</td><td id="lr2-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr2-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="lot3" type="number" placeholder="" oninput="onLotInput(3,this.value)"></td><td id="lr3-men" class="lot-men-cell">—</td><td id="lr3-w">—</td><td id="lr3-m">—</td><td id="lr3-roll">—</td><td id="lr3-total" class="lot-td-sell">—</td><td id="lr3-han" class="lot-td-unit">—</td><td id="lr3-hag" class="lot-td-unit">—</td><td id="lr3-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr3-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="lot4" type="number" placeholder="" oninput="onLotInput(4,this.value)"></td><td id="lr4-men" class="lot-men-cell">—</td><td id="lr4-w">—</td><td id="lr4-m">—</td><td id="lr4-roll">—</td><td id="lr4-total" class="lot-td-sell">—</td><td id="lr4-han" class="lot-td-unit">—</td><td id="lr4-hag" class="lot-td-unit">—</td><td id="lr4-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr4-unit" class="lot-td-unit">—</td></tr>
+            <tr><td><input class="lot-qty-input" id="lot5" type="number" placeholder="" oninput="onLotInput(5,this.value)"></td><td id="lr5-men" class="lot-men-cell">—</td><td id="lr5-w">—</td><td id="lr5-m">—</td><td id="lr5-roll">—</td><td id="lr5-total" class="lot-td-sell">—</td><td id="lr5-han" class="lot-td-unit">—</td><td id="lr5-hag" class="lot-td-unit">—</td><td id="lr5-grand" class="lot-td-sell" style="color:#000080;font-weight:900">—</td><td id="lr5-unit" class="lot-td-unit">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -2230,6 +2251,7 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
     <div class="sp">
       <div class="sp-label">見積もり金額（税別）</div>
       <div class="sp-breakdown">
+        <div class="sp-br-row"><span>面付け</span><b id="v-men">—</b></div>
         <div class="sp-br-row"><span>小計（刃型除く）</span><b id="v-cost-total">—</b></div>
         <div class="sp-br-row"><span>1枚あたり単価</span><b id="v-unit">—</b></div>
         <div class="sp-br-die sp-br-row"><span>刃型代（別途・初回のみ）</span><b id="v-die-inline">—</b></div>
@@ -3066,7 +3088,7 @@ function getMaxPitch(useWidth){
   return MAX_PITCH_FUSION;
 }
 
-const S={pass2loss:'same',inktype:'特色',loss:1000,hanopt:'新版',hankae:'なし',shiage:'シート',hagata:'新型',selMenW:null,selMenH:null,hakuhan:'新版'};
+const S={pass2loss:'same',inktype:'特色',loss:1000,hanopt:'新版',hankae:'なし',shiage:'シート',hagata:'新型',selMenW:null,selMenH:null,selMenManual:false,hakuhan:'新版'};
 const $=id=>document.getElementById(id);
 const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
 const yen=n=>n===0?'¥0':'¥'+Math.round(n).toLocaleString();
@@ -3351,11 +3373,23 @@ function buildMenCards(patterns,bestIdx,repShot,totalWithInit){
       <div class="men-radio"></div>
       <div class="men-num" style="${warn&&!dis?'color:#cc6600;':''}">${label}</div>
       <div class="men-info">${infoText}</div>
-      <div class="men-price">${dis?'—':yen(totalWithInit(p))}</div>
+      <div class="men-price">${!dis&&sel?'<span class="men-badge cur">✔ 選択中</span>':''}${best?'<span class="men-badge rec">おすすめ</span>':''}${dis?'—':yen(totalWithInit(p))}</div>
     </div>`;
   }).join('');
 }
-function selectMen(mW,mH){S.selMenW=mW;S.selMenH=mH;calc();}
+function selectMen(mW,mH){S.selMenW=mW;S.selMenH=mH;S.selMenManual=true;calc();}
+function menToBest(mW,mH){S.selMenW=mW;S.selMenH=mH;S.selMenManual=false;calc();}
+function T_menLabel(mW,mH){return mH>1?`幅${mW}×送${mH}（計${mW*mH}面）`:`${mW}面`;}
+function T_showMenNow(sel,best,repShot){
+  const el=$('t-men-now'); if(!el) return;
+  if(!sel){el.style.display='none';return;}
+  el.style.display='';
+  const isBest=best&&sel.mW===best.mW&&sel.mH===best.mH;
+  el.innerHTML=`<span class="mn-k">選択中</span><span class="mn-v">${T_menLabel(sel.mW,sel.mH)}</span>`+
+    `<span class="mn-d">幅${sel.useWidth}mm・ピッチ${sel.pitch}mm・${sel.machine}<br>原価積み上げ・数量別比較・台帳はすべてこの面付けで計算${S.selMenManual?'':'（「おすすめ」は先頭の数量で一番安い面付け）'}</span>`+
+    (S.selMenManual?`<span class="mn-tag manual">手動</span>${isBest?'':` <button onclick="menToBest(${best?best.mW:1},${best?best.mH:1})">おすすめ（${best?T_menLabel(best.mW,best.mH):''}）に戻す</button>`}`:'<span class="mn-tag auto">自動・最安</span>');
+  set('v-men',T_menLabel(sel.mW,sel.mH)+(S.selMenManual?'（手動）':'（自動）'));
+}
 
 // ========== メイン計算 ==========
 let lots=[0,0,0,0,0,0];
@@ -3418,8 +3452,11 @@ function calc(){
     return p.total+hanD+hagD+hakuD;
   };
   const bestIdx=patterns.length?patterns.indexOf(patterns.reduce((b,p)=>totalWithInit(p)<totalWithInit(b)?p:b,patterns[0])):0;
-  if(S.selMenW===null){S.selMenW=patterns[bestIdx]?.mW||1;S.selMenH=patterns[bestIdx]?.mH||1;}
+  // 手動で選んでいなければ、いつも「おすすめ（最安）」に合わせる
+  const curOk=patterns.some(p=>p.mW===S.selMenW&&p.mH===S.selMenH&&!p.constrained&&!p.sizeWarn);
+  if(S.selMenW===null||!S.selMenManual||!curOk){S.selMenW=patterns[bestIdx]?.mW||1;S.selMenH=patterns[bestIdx]?.mH||1;if(!curOk)S.selMenManual=false;}
   buildMenCards(patterns,bestIdx,repShot,totalWithInit);
+  T_showMenNow(patterns.find(p=>p.mW===S.selMenW&&p.mH===S.selMenH)||null, patterns[bestIdx]||null, repShot);
   // サイドバー・根拠表示: 代表数量 × 選択面付けで計算
   const mW=S.selMenW||1; const mH=S.selMenH||1;
   const r=calcOneLot(repShot,mW,mH);
@@ -3749,7 +3786,7 @@ function resetAll(){
   if($('haku_row'))$('haku_row').style.display='none';
   if($('bg-haku'))$('bg-haku').style.display='none';
   if($('ij_chk'))$('ij_chk').checked=false;
-  Object.assign(S,{pass2loss:'same',inktype:'特色',loss:1000,hanopt:'新版',hankae:'なし',shiage:'シート',hagata:'新型',selMenW:null,selMenH:null});
+  Object.assign(S,{pass2loss:'same',inktype:'特色',loss:1000,hanopt:'新版',hankae:'なし',shiage:'シート',hagata:'新型',selMenW:null,selMenH:null,selMenManual:false});
   document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
   document.querySelectorAll('.tg').forEach(g=>g.querySelectorAll('.tb')[0].classList.add('on'));
   $('irokae_row').style.display='none';
@@ -4054,11 +4091,25 @@ function D_buildMenCards(W,H,qty,patterns,bestIdx){
       <div class="men-radio"></div>
       <div class="men-num">${p.men}面</div>
       <div class="men-info">${disabled?reason:`${p.slits}スリット×${p.men}面 ${p.shots}shot　抜き${D_yen(p.nuki)}　刃型${D_yen(p.die)}`}</div>
-      <div class="men-price" title="原価合計＋刃型代">${disabled?'—':D_yen(p.full)}</div>`;
+      <div class="men-price" title="原価合計＋刃型代">${!disabled&&sel?'<span class="men-badge cur">✔ 選択中</span>':''}${!disabled&&best?'<span class="men-badge rec">おすすめ</span>':''}${disabled?'—':D_yen(p.full)}</div>`;
     list.appendChild(div);
   });
 }
 
+function D_menAuto(){ D_S.selMenFixed=false; D_S.selMen=null; D_calc(); }
+// 選択中の面付けをはっきり表示
+function D_showMenNow(chosen,bestMen){
+  const el=D$('d-men-now'); if(!el) return;
+  if(!chosen){el.style.display='none';return;}
+  el.style.display='';
+  const manual=D_S.selMenFixed&&D_S.finish!=='allcut';
+  const isBest=chosen.men===bestMen;
+  el.innerHTML=`<span class="mn-k">選択中</span><span class="mn-v">${chosen.men}面</span>`+
+    `<span class="mn-d">${chosen.slits}スリット×${chosen.men}面・${chosen.shots.toLocaleString()}shot・刃型${D_yen(chosen.die)}<br>`+
+    (D_S.finish==='allcut'?'全抜きは1面固定':manual?'数量別比較も全ロットこの面付けで計算':'数量別比較は数量ごとに一番安い面付けを自動で選択')+`</span>`+
+    (D_S.finish==='allcut'?'<span class="mn-tag manual">全抜き</span>':manual?`<span class="mn-tag manual">手動</span>${isBest?'':' <button onclick="D_menAuto()">おすすめ（'+bestMen+'面）に戻す</button>'}`:'<span class="mn-tag auto">自動・最安</span>');
+  D_set('d-v-men', `${chosen.men}面（${D_S.finish==='allcut'?'全抜き':manual?'手動':'自動'}）`);
+}
 function D_selectMen(men){
   D_S.selMen=men;
   D_S.selMenFixed=true;
@@ -4439,6 +4490,7 @@ function D_calc(){
     D_S.selMen=patterns[bestIdx]?.men||1;
   }
   const chosen=patterns.find(p=>p.men===D_S.selMen)||patterns[0];
+  D_showMenNow(chosen, patterns[bestIdx]?patterns[bestIdx].men:null);
 
   D_buildMenCards(W,H,qty,patterns,bestIdx);
 
@@ -4560,6 +4612,7 @@ function D_calc(){
     {k:'1枚単価',v:(sell/qty).toFixed(2)+'円'},
     {k:'原価合計',v:D_yen(total)},
     {k:'刃型代（別途）',v:dieCost>0?D_yen(dieCost):'¥0'},
+    {k:'刃型の面付け',v:`${chosen.men}面（${chosen.slits}スリット）`,small:true},
   ]});
 
   D$('alert-size').classList.toggle('show',W>P.printW);
