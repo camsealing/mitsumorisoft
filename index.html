@@ -1235,7 +1235,8 @@ body.mode-digital,body.mode-totsu{padding-bottom:20px}
             <div style="font-size:11px;color:var(--ink3)">CS / ミニ / FUSION</div>
           </button>
       <div style="grid-column:1/-1;text-align:center;margin-top:16px"><button class="rate-btn rate-open" style="padding:6px 18px;font-size:12px" onclick="openRates()">⚙ 工賃設定（単価の変更）</button><div id="rate-top-note" style="font-size:10px;color:#666;margin-top:4px"></div></div>
-      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-29</b>（この日付になっていなければ再読み込みしてください）</div>
+      <div style="grid-column:1/-1;text-align:center;margin-top:10px"><a class="rate-btn" style="display:inline-block;padding:6px 18px;font-size:12px;text-decoration:none" href="https://docs.google.com/spreadsheets/d/1wTJsyVAzFPBWvhsftG3GDHpsgX7HIkG2h4oL0Ko0j1Q/edit" target="_blank" rel="noopener">📊 材料単価シートを開く（値上げ・新製品の追加）</a><div id="mat-status" style="font-size:10px;color:#555;margin-top:4px;line-height:1.5"></div></div>
+      <div style="grid-column:1/-1;text-align:center;font-size:11px;color:#333;margin-top:10px">ソフト更新日：<b>2026-12-30</b>（この日付になっていなければ再読み込みしてください）</div>
       <div style="grid-column:1/-1;text-align:center;font-size:10px;color:#666;margin-top:14px">価格表: マルウ2026/7/1｜新タック2026/6/9｜東日本2026/6/24｜丸昌2026/7/1｜東京タック2026/7/1</div>
       <div id="cmp-area" style="grid-column:1/-1"></div>
         </div>
@@ -2976,6 +2977,122 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(inp) inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend();}});
   const log=document.getElementById('ai-log'); if(log&&!log.children.length) aiAddMsg('bot',AI_HELLO);
 });
+
+// =====================================================================
+// 📊 材料単価をGoogleスプレッドシートから読み込む
+//   シート「カムシーリング 材料単価（見積ソフト用）」のタブ「材料単価」
+//   列：区分（基材/ラミ）｜メーカー｜分類｜品名｜単価（円/㎡）｜メモ
+//   読めないときは前回読めた内容（この端末に保存）→ ソフト内蔵の一覧の順に使う
+// =====================================================================
+const MAT_SHEET_ID='1wTJsyVAzFPBWvhsftG3GDHpsgX7HIkG2h4oL0Ko0j1Q';
+const MAT_SHEET_TAB='材料単価';
+const MAT_SHEET_EDIT='https://docs.google.com/spreadsheets/d/'+MAT_SHEET_ID+'/edit';
+const MAT_CACHE_KEY='kamu_mat_csv_v1';
+let MAT_SRC={type:'builtin',time:null,base:0,lami:0,err:''};
+
+function matParseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(f);f='';}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n')i++; row.push(f);rows.push(row);row=[];f=''; }
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
+// CSV → {paper,lami}。おかしい内容なら null
+function matBuild(csv){
+  const rows=matParseCSV(csv).filter(r=>r.some(x=>String(x).trim()!==''));
+  if(rows.length<2) return null;
+  const hdr=rows[0].map(h=>String(h).trim());
+  const col=k=>hdr.findIndex(h=>h.indexOf(k)===0);
+  const cK=col('区分'),cM=col('メーカー'),cG=col('分類'),cN=col('品名'),cP=col('単価');
+  if(cM<0||cN<0||cP<0) return null;
+  const paper=[],lami=[],pIdx={},lIdx={};
+  rows.slice(1).forEach(r=>{
+    const kind=String(r[cK]||'基材').trim(), maker=String(r[cM]||'').trim(), g=String(cG>=0?r[cG]||'':'').trim(), name=String(r[cN]||'').trim();
+    if(!maker||!name) return;
+    const p=parseFloat(String(r[cP]||'').replace(/[,，円\s]/g,''))||0;
+    if(kind==='ラミ'){
+      if(!(maker in lIdx)){lIdx[maker]=lami.length;lami.push({maker,items:[]});}
+      lami[lIdx[maker]].items.push({name,p});
+    } else {
+      const key=maker+'\u0001'+(g||'その他');
+      if(!(key in pIdx)){pIdx[key]=paper.length;paper.push({maker,g:g||'その他',items:[]});}
+      paper[pIdx[key]].items.push({name,p});
+    }
+  });
+  const nb=paper.reduce((a,x)=>a+x.items.length,0);
+  if(nb<20) return null; // 読み込み失敗とみなす
+  return {paper,lami,nb,nl:lami.reduce((a,x)=>a+x.items.length,0)};
+}
+// メーカー欄に無いメーカーを足す
+function matEnsureMakers(selId,makers){
+  const s=document.getElementById(selId); if(!s) return;
+  const have=new Set(Array.from(s.options).map(o=>o.value));
+  makers.forEach(m=>{ if(!have.has(m)){const o=document.createElement('option');o.value=m;o.textContent=m;s.appendChild(o);} });
+}
+// 一覧を作り直しても、選んでいた材料と直接入力の値はそのまま残す
+function matRefreshPick(makerId,itemId,customId,onMaker){
+  const ms=document.getElementById(makerId), is=document.getElementById(itemId); if(!ms||!is||!ms.value) return;
+  const o=is.options[is.selectedIndex];
+  const name=o?(o.getAttribute('data-n')||o.textContent.split('　')[0]).trim():'';
+  const cu=document.getElementById(customId); const cv=cu?cu.value:'';
+  onMaker();
+  if(name) msSelectOption(is,{name,p:NaN});
+  if(cu) cu.value=cv;
+}
+function matApply(m,src){
+  PAPER_MASTER.length=0; m.paper.forEach(g=>PAPER_MASTER.push(g));
+  LAMI_MASTER.length=0; m.lami.forEach(g=>LAMI_MASTER.push(g));
+  MS_PAPER_IDX=null; MS_LAMI_IDX=null;
+  const pm=[...new Set(m.paper.map(g=>g.maker))], lm=[...new Set(m.lami.map(g=>g.maker))];
+  matEnsureMakers('d-maker',pm); matEnsureMakers('paper_maker',pm);
+  matEnsureMakers('d-lami-maker',lm); matEnsureMakers('lami_maker',lm);
+  try{
+    matRefreshPick('d-maker','material','mat-custom',()=>D_onMakerChange());
+    matRefreshPick('d-lami-maker','laminate','lami-custom',()=>D_onLamiMakerChange());
+    matRefreshPick('paper_maker','paper_select','paper_manual',()=>onMakerChange());
+    matRefreshPick('lami_maker','lami_select','lami_manual',()=>onLamiMakerChange());
+  }catch(e){}
+  MAT_SRC={type:src.type,time:src.time,base:m.nb,lami:m.nl,err:src.err||''};
+  matShowStatus();
+  try{D_calc();}catch(e){} try{calc();}catch(e){}
+}
+function matShowStatus(){
+  const el=document.getElementById('mat-status'); if(!el) return;
+  const t=MAT_SRC.time?new Date(MAT_SRC.time):null;
+  const ts=t?`${t.getMonth()+1}/${t.getDate()} ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`:'';
+  const cnt=`基材${MAT_SRC.base}・ラミ${MAT_SRC.lami}品目`;
+  el.innerHTML=MAT_SRC.type==='sheet'?`材料単価：<b style="color:#060">スプレッドシートの最新</b>（${ts} 読込・${cnt}）`:
+    MAT_SRC.type==='cache'?`材料単価：<b style="color:#a60">前回読み込んだシート</b>（${ts}・${cnt}）${MAT_SRC.err?'<br>⚠ 今回はシートを読めませんでした':''}`:
+    `材料単価：<b style="color:#a00">ソフト内蔵の一覧</b>（${cnt}）${MAT_SRC.err?'<br>⚠ スプレッドシートを読めませんでした：'+rEsc(MAT_SRC.err):''}`;
+}
+async function matLoadSheet(){
+  // まず前回の内容（すぐ使えるように）
+  let cache=null; try{cache=JSON.parse(localStorage.getItem(MAT_CACHE_KEY)||'null');}catch(e){}
+  if(cache&&cache.csv){ const m=matBuild(cache.csv); if(m) matApply(m,{type:'cache',time:cache.time}); }
+  else { MAT_SRC.base=PAPER_MASTER.reduce((a,g)=>a+g.items.length,0); MAT_SRC.lami=LAMI_MASTER.reduce((a,g)=>a+g.items.length,0); matShowStatus(); }
+  // 最新を取りに行く
+  const url='https://docs.google.com/spreadsheets/d/'+MAT_SHEET_ID+'/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(MAT_SHEET_TAB)+'&_='+Date.now();
+  try{
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const csv=await res.text();
+    const m=matBuild(csv);
+    if(!m) throw new Error('シートの形が想定と違います（タブ名・見出しを確認）');
+    if(!(cache&&cache.csv===csv)) matApply(m,{type:'sheet',time:Date.now()});
+    else { MAT_SRC.type='sheet'; MAT_SRC.time=Date.now(); matShowStatus(); }
+    try{localStorage.setItem(MAT_CACHE_KEY,JSON.stringify({csv,time:Date.now()}));}catch(e){}
+  }catch(e){
+    MAT_SRC.err=e.message||String(e); matShowStatus();
+  }
+}
+// 起動時：自動復元（load+200ms）より後に一覧を差し替える
+window.addEventListener('load',()=>setTimeout(matLoadSheet,400));
 
 // =====================================================================
 // 🔍 材料検索（全メーカー横断）
